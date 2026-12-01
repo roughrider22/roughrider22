@@ -1,0 +1,110 @@
+---
+# Cisco Catalyst 9300 Nightly Configuration Backup Playbook
+# Target Architecture: Cisco Catalyst 9300 Stacks (IOS-XE) / Ansible Control Node
+
+- name: Backup Cisco 9300 running-configs
+  hosts: c9300
+  gather_facts: no
+  connection: network_cli
+
+  vars:
+    backup_root: "/opt/network-backups"
+    device_dir: "{{ backup_root }}/{{ inventory_hostname }}"
+    timestamp: "{{ lookup('pipe', 'date +%Y%m%d_%H%M%S') }}"
+    date_stamp: "{{ lookup('pipe', 'date +%Y-%m-%d') }}"
+    backup_file: "{{ device_dir }}/{{ inventory_hostname }}_{{ timestamp }}.cfg"
+    latest_file: "{{ device_dir }}/{{ inventory_hostname }}_latest.cfg"
+    md5_file: "{{ device_dir }}/{{ inventory_hostname }}_{{ timestamp }}.md5"
+
+  tasks:
+    - name: Ensure local backup directory structure exists
+      ansible.builtin.file:
+        path: "{{ device_dir }}"
+        state: directory
+        mode: '0750'
+      delegate_to: localhost
+      run_once: false
+
+    - name: Pull running-config via cisco.ios.ios_command
+      cisco.ios.ios_command:
+        commands:
+          - command: "show running-config"
+      register: rconfig
+      retries: 3
+      delay: 5
+      until: rconfig is not failed
+
+    - name: Validate config output payload is not empty or truncated
+      ansible.builtin.assert:
+        that:
+          - rconfig.stdout[0] is defined
+          - (rconfig.stdout[0] | length) > 500
+          - "'Current configuration :' in rconfig.stdout[0]"
+        fail_msg: "Running-config pull returned empty or invalid payload for {{ inventory_hostname }}"
+
+    - name: Write running-config to timestamped backup file
+      ansible.builtin.copy:
+        content: "{{ rconfig.stdout[0] }}\n"
+        dest: "{{ backup_file }}"
+        mode: '0640'
+      delegate_to: localhost
+
+    - name: Update latest configuration symlink
+      ansible.builtin.file:
+        src: "{{ backup_file }}"
+        dest: "{{ latest_file }}"
+        state: link
+        force: yes
+      delegate_to: localhost
+
+    - name: Compute MD5 checksum of captured configuration
+      ansible.builtin.stat:
+        path: "{{ backup_file }}"
+        checksum_algorithm: md5
+      register: cfg_stat
+      delegate_to: localhost
+
+    - name: Write MD5 checksum verification file
+      ansible.builtin.copy:
+        content: "{{ cfg_stat.stat.checksum }}  {{ inventory_hostname }}_{{ timestamp }}.cfg\n"
+        dest: "{{ md5_file }}"
+        mode: '0640'
+      delegate_to: localhost
+
+    - name: Record audit log entry in backup summary index
+      ansible.builtin.lineinfile:
+        path: "{{ backup_root }}/backup_audit_{{ date_stamp }}.log"
+        create: yes
+        mode: '0644'
+        line: "[{{ timestamp }}] HOST: {{ inventory_hostname }} | SIZE: {{ cfg_stat.stat.size }} bytes | MD5: {{ cfg_stat.stat.checksum }} | STATUS: SUCCESS"
+      delegate_to: localhost
+
+- name: Install nightly cron for Cisco 9300 backups (control node)
+  hosts: localhost
+  gather_facts: no
+  vars:
+    ansible_dir: "/etc/ansible"
+    backup_playbook: "{{ ansible_dir }}/playbooks/cisco_9300_backup.yml"
+    inventory_path: "{{ ansible_dir }}/inventory/hosts.ini"
+    vault_pass_file: "{{ ansible_dir }}/.vault_pass"
+    cron_log: "/var/log/c9300_backup.log"
+
+  tasks:
+    - name: Configure nightly cron job for Catalyst 9300 backup run at 02:00 AM
+      ansible.builtin.cron:
+        name: "cisco_9300_nightly_backup"
+        minute: "0"
+        hour: "2"
+        job: "/usr/bin/ansible-playbook -i {{ inventory_path }} {{ backup_playbook }} --vault-password-file {{ vault_pass_file }} >> {{ cron_log }} 2>&1"
+        state: present
+        user: root
+
+# Inventory & Group Variables Reference:
+# group_vars/c9300.yml:
+# ansible_connection: network_cli
+# ansible_network_os: cisco.ios.ios
+# ansible_user: "{{ vault_ios_user }}"
+# ansible_password: "{{ vault_ios_pass }}"
+# ansible_become: yes
+# ansible_become_method: enable
+# ansible_become_password: "{{ vault_ios_enable }}"

@@ -1,0 +1,52 @@
+---
+# baseline.yml - Configuration baseline for Cisco IOS lab devices
+- name: Apply Cisco IOS Hardening and Standard Baseline
+  hosts: cisco
+  gather_facts: false
+  tasks:
+    - name: Ensure domain name and domain lookup disabled
+      cisco.ios.ios_config:
+        lines:
+          - no ip domain-lookup
+          - ip domain-name lab.local
+
+    - name: Configure NTP server synchronization
+      cisco.ios.ios_config:
+        lines:
+          - ntp server 192.0.2.123
+
+    - name: Configure standard banner MOTD
+      cisco.ios.ios_banner:
+        banner: motd
+        text: |
+          ***********************************************************
+          * PROPRIETARY SYSTEM - AUTHORIZED LAB ACCESS ONLY         *
+          * All activities are monitored and logged.                *
+          ***********************************************************
+        state: present
+
+    - name: Configure Syslog server
+      cisco.ios.ios_config:
+        lines:
+          - logging buffered 64000 informational
+          - logging host 192.0.2.50
+          - logging trap notifications
+
+    - name: Harden SSH management plane
+      cisco.ios.ios_config:
+        lines:
+          - ip ssh version 2
+          - ip ssh time-out 60
+          - ip ssh authentication-retries 3
+
+    - name: Harden VTY management lines
+      cisco.ios.ios_config:
+        parents: line vty 0 4
+        lines:
+          - transport input ssh
+          - exec-timeout 15 0
+          - logging synchronous
+
+    - name: Save running configuration to startup configuration
+      cisco.ios.ios_config:
+        save_when: modified

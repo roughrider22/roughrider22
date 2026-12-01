@@ -1,0 +1,16 @@
+---
+profile: basic
+offline: true
+skip_list:
+  - fqcn[action-core]
+  - name[casing]
+  - yaml[line-length]
+  - risky-file-permissions
+  - command-instead-of-module
+  - partial-become
+  - galaxy[no-changelog]
+  - schema[meta]
+exclude_paths:
+  - .venv/
+  - reference_artifacts/
+  - collections/

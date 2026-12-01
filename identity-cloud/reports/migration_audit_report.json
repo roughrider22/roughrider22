@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-11-29T21:07:59.123321+00:00",
+  "execution_mode": "DRY_RUN",
+  "tenant_id": "00000000-0000-0000-0000-000000000000",
+  "summary": {
+    "total_records_processed": 500,
+    "valid_records": 500,
+    "invalid_records": 0,
+    "total_batches_generated": 50,
+    "total_graph_requests": 1000,
+    "successful_graph_calls": 1000,
+    "failed_graph_calls": 0,
+    "mfa_enforced_users": 500,
+    "duration_seconds": 0.0128
+  },
+  "distribution_by_group": {
+    "VPN-Standard": 275,
+    "VPN-Admins": 80,
+    "VPN-Engineers": 145
+  },
+  "distribution_by_department": {
+    "Sales": 75,
+    "IT Infrastructure": 24,
+    "Systems Administration": 33,
+    "Customer Support": 38,
+    "Marketing": 46,
+    "Engineering": 87,
+    "Finance": 42,
+    "Human Resources": 36,
+    "Product Management": 21,
+    "DevOps": 34,
+    "Legal & Compliance": 17,
+    "Cloud Architecture": 24,
+    "Information Security": 23
+  },
+  "distribution_by_profile": {
+    "Standard": 275,
+    "Admin": 80,
+    "Engineering": 145
+  },
+  "validation_errors": [],
+  "sample_batch_payload": {
+    "requests": [
+      {
+        "id": "req-1",
+        "method": "POST",
+        "url": "/groups/44444444-4444-4444-4444-444444444444/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/gabriel.ford@corp.example.com"
+        }
+      },
+      {
+        "id": "req-2",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/gabriel.ford@corp.example.com"
+        }
+      },
+      {
+        "id": "req-3",
+        "method": "POST",
+        "url": "/groups/44444444-4444-4444-4444-444444444444/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/harold.chen@corp.example.com"
+        }
+      },
+      {
+        "id": "req-4",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/harold.chen@corp.example.com"
+        }
+      },
+      {
+        "id": "req-5",
+        "method": "POST",
+        "url": "/groups/33333333-3333-3333-3333-333333333333/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/lucas.bennett@corp.example.com"
+        }
+      },
+      {
+        "id": "req-6",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/lucas.bennett@corp.example.com"
+        }
+      },
+      {
+        "id": "req-7",
+        "method": "POST",
+        "url": "/groups/33333333-3333-3333-3333-333333333333/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/raymond.ward@corp.example.com"
+        }
+      },
+      {
+        "id": "req-8",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/raymond.ward@corp.example.com"
+        }
+      },
+      {
+        "id": "req-9",
+        "method": "POST",
+        "url": "/groups/44444444-4444-4444-4444-444444444444/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/wayne.evans@corp.example.com"
+        }
+      },
+      {
+        "id": "req-10",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/wayne.evans@corp.example.com"
+        }
+      },
+      {
+        "id": "req-11",
+        "method": "POST",
+        "url": "/groups/33333333-3333-3333-3333-333333333333/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/janet.ramirez@corp.example.com"
+        }
+      },
+      {
+        "id": "req-12",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/janet.ramirez@corp.example.com"
+        }
+      },
+      {
+        "id": "req-13",
+        "method": "POST",
+        "url": "/groups/44444444-4444-4444-4444-444444444444/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/logan.perry@corp.example.com"
+        }
+      },
+      {
+        "id": "req-14",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/logan.perry@corp.example.com"
+        }
+      },
+      {
+        "id": "req-15",
+        "method": "POST",
+        "url": "/groups/44444444-4444-4444-4444-444444444444/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/frances.hughes@corp.example.com"
+        }
+      },
+      {
+        "id": "req-16",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/frances.hughes@corp.example.com"
+        }
+      },
+      {
+        "id": "req-17",
+        "method": "POST",
+        "url": "/groups/44444444-4444-4444-4444-444444444444/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/joyce.richardson@corp.example.com"
+        }
+      },
+      {
+        "id": "req-18",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/joyce.richardson@corp.example.com"
+        }
+      },
+      {
+        "id": "req-19",
+        "method": "POST",
+        "url": "/groups/22222222-2222-2222-2222-222222222222/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/patrick.tucker@corp.example.com"
+        }
+      },
+      {
+        "id": "req-20",
+        "method": "POST",
+        "url": "/groups/11111111-1111-1111-1111-111111111111/members/$ref",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/users/patrick.tucker@corp.example.com"
+        }
+      }
+    ]
+  },
+  "compliance_status": "COMPLIANT"
+}

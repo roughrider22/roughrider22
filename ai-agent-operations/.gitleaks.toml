@@ -1,0 +1,40 @@
+# Gitleaks Configuration File for AI Agent Operations
+title = "Gitleaks Security Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global allowlist for testing and documentation"
+paths = [
+    '''tests/test_policy_engine\.py''',
+    '''agent_ops/policy_engine\.py''',
+]
+regexes = [
+    '''test-secret-key-12345''',
+    '''operational-governance-master-secret''',
+]
+
+[[rules]]
+id = "aws-access-key-id"
+description = "AWS Access Key ID"
+regex = '''(A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}'''
+tags = ["key", "AWS"]
+
+[[rules]]
+id = "github-pat"
+description = "GitHub Personal Access Token"
+regex = '''ghp_[0-9a-zA-Z]{36}'''
+tags = ["key", "GitHub"]
+
+[[rules]]
+id = "openai-api-key"
+description = "OpenAI API Key"
+regex = '''sk-[a-zA-Z0-9]{20,T3BlbkFJ[a-zA-Z0-9]{20,}'''
+tags = ["key", "OpenAI"]
+
+[[rules]]
+id = "generic-api-key"
+description = "Generic API Key"
+regex = '''(?i)(api_key|apikey|secret_key|secret|token)\s*[:=]\s*['\"][0-9a-zA-Z\-_]{16,}['\"]'''
+tags = ["key", "generic"]

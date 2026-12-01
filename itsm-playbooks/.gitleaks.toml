@@ -1,0 +1,17 @@
+title = "ITSM Playbooks Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global allowlist for documentation placeholders and examples"
+paths = [
+    '''(^|/)(sops|runbooks|change-management|disaster-recovery|tabletop|scripts)/''',
+    '''README\.md$'''
+]
+regexes = [
+    '''(?i)example[_-]?(token|key|secret|password|credential)''',
+    '''(?i)test[_-]?(token|key|secret|password|credential)''',
+    '''(?i)sample[_-]?(token|key|secret|password|credential)''',
+    '''(?i)dummy[_-]?(token|key|secret|password|credential)'''
+]

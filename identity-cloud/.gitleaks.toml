@@ -1,0 +1,14 @@
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global allowlist for synthetic test domains and RFC test fixtures"
+regexes = [
+    '''example\.com''',
+    '''corp\.example\.com''',
+    '''example\.org''',
+    '''contoso\.com''',
+    '''00000000-0000-0000-0000-000000000000''',
+]

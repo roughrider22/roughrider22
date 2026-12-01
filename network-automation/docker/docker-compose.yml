@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    container_name: lab-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+    networks:
+      - lab-mgmt
+
+  snmp-exporter:
+    image: prom/snmp-exporter:v0.24.1
+    container_name: lab-snmp-exporter
+    restart: unless-stopped
+    ports:
+      - "9116:9116"
+    networks:
+      - lab-mgmt
+
+networks:
+  lab-mgmt:
+    driver: bridge

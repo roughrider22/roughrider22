@@ -1,0 +1,5 @@
+# PowerShell and test artifacts
+*.log
+*.xml
+TestResults/
+.vscode/
