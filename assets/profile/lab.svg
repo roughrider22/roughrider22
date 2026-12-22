@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="198" viewBox="0 0 320 198">
-<title>Home network through OPNsense on Proxmox to the lab network</title>
+<title>Example of an isolated lab behind a virtual firewall</title>
 <rect width="320" height="198" rx="14" fill="#090820"/>
 <g fill="none" stroke="#75dcff" stroke-width="2" stroke-linejoin="round">
 <path d="M42 50V80M42 118V148" stroke-dasharray="4 4"/>
-<path d="M24 31l18-15 18 15m-31-4v19h26V27M39 46V35h6v11"/>
+<circle cx="42" cy="31" r="16"/><ellipse cx="42" cy="31" rx="7" ry="16"/><path d="M26 31h32M29 23h26M29 39h26"/>
 <rect x="24" y="84" width="36" height="30" rx="4" stroke="#d4afff"/>
 <path d="M24 94h36m-36 10h36M36 84v10m12 0v10m-12 0v10" stroke="#d4afff"/>
 <path d="M42 160v6m-13 5v-5h26v5"/>
 <rect x="36" y="151" width="12" height="9"/><rect x="23" y="171" width="12" height="9"/><rect x="49" y="171" width="12" height="9"/>
 </g>
 <g font-family="DejaVu Sans,sans-serif" font-size="19" fill="#faf8ff">
-<text x="82" y="39">Home network</text>
-<text x="82" y="94" fill="#dfc3ff">OPNsense VM</text>
-<text x="82" y="117" font-size="18">on Proxmox</text>
-<text x="82" y="173">Lab network</text></g></svg>
+<text x="82" y="39">External network</text>
+<text x="82" y="94" fill="#dfc3ff">Virtual firewall</text>
+<text x="82" y="117" font-size="18">Virtualization platform</text>
+<text x="82" y="173">Isolated lab</text></g></svg>

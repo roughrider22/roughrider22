@@ -34,7 +34,7 @@ What should the team do if the VPN goes down during a change? These nine playboo
 
 I maintain an isolated virtual lab where I experiment with network segmentation, infrastructure automation, cybersecurity, and AI agents.
 
-![Home network connects through an OPNsense VM on Proxmox to the lab network](assets/profile/lab.svg)
+![Example of an isolated lab behind a virtual firewall](assets/profile/lab.svg)
 
 - **[AI agent operations](ai-agent-operations/)** — I’m working on reducing the messages agents send each other while keeping an independent review. The prototypes cover policy checks, token limits, and process monitoring.
 - **[Identity migration](identity-cloud/)** — This lab uses 500 fictional VPN users to simulate a move to Entra ID without using employee records.
