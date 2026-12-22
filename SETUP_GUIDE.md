@@ -1,4 +1,4 @@
-# Standard Operating Procedure: Homelab and Automation Testbed Setup
+# Home Lab setup
 
 ---
 
@@ -10,16 +10,15 @@
 5. Phase 3: Isolated Python Virtual Environment Configuration
 6. Phase 4: Ansible Automation Engine Installation
 7. Phase 5: PowerShell 7 & Pester Testing Framework Setup
-8. Phase 6: HashiCorp Terraform CLI Deployment
-9. Phase 7: Integrated Environment Verification
-10. Project Validation Runs
-11. Contingency & Troubleshooting Matrix
-12. Authoritative References & Doctrine
+8. Phase 6: Integrated Environment Verification
+9. Project Validation Runs
+10. Contingency & Troubleshooting Matrix
+11. Authoritative References & Doctrine
 
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This Standard Operating Procedure (SOP) directs the end-to-end configuration of a local systems engineering testbed on Ubuntu Linux (22.04/24.04 LTS or WSL2). Following this procedure installs six foundational toolsets (Docker, Python 3 venv, Ansible Core, PowerShell 7, Pester, and Terraform) and validates their runtime health. Execution time is approximately 15 minutes. Successful completion is verified when all checks in the integrated diagnostic script return `PASS`.
+I use this guide to set up an isolated lab on Ubuntu or WSL2. Skip the setup if you only want to read the [VPN migration](identity-cloud/) or [uplink failover](case-studies/layer-2-resiliency/) case studies.
 
 ---
 
@@ -112,10 +111,12 @@ docker run --rm hello-world
 ## 5. Phase 3: Isolated Python Virtual Environment Configuration
 Configure a dedicated Python virtual environment to isolate library dependencies and prevent package collision with OS-managed Python binaries.
 
-### Step 3.1: Instantiate Virtual Environment Directory
+### Step 3.1: Create the virtual environment
+
+Check that Python 3.13 and its venv module are installed before continuing. The network project requires Python 3.13 or newer.
 ```bash
 mkdir -p ~/venvs
-python3 -m venv ~/venvs/portfolio
+python3.13 -m venv ~/venvs/portfolio
 ```
 
 ### Step 3.2: Activate Environment & Install Dependencies
@@ -193,31 +194,10 @@ pwsh -NoProfile -Command 'Get-Module -ListAvailable Pester | Select-Object Name,
 
 ---
 
-## 8. Phase 6: HashiCorp Terraform CLI Deployment
-Install Terraform CLI for infrastructure-as-code orchestration.
-
-### Step 8.1: Configure HashiCorp Repository Key & Source
-```bash
-wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | \
-    sudo tee /etc/apt/sources.list.d/hashicorp.list
-sudo apt-get update && sudo apt-get install -y terraform
-```
-
-### Verification
-```bash
-terraform version
-```
-**Expected Output:** `Terraform v1.x.x`.
-
-*Note: Run `terraform fmt -check` on code files before submitting to catch syntax or formatting deviations before test passes.*
-
----
-
-## 9. Phase 7: Integrated Environment Verification
+## 8. Phase 6: Integrated Environment Verification
 Execute a consolidated diagnostic script to confirm all components are operational in a single run.
 
-### Step 9.1: Deploy Diagnostic Script
+### Step 8.1: Deploy Diagnostic Script
 ```bash
 cat << 'EOF' > ~/verify-environment.sh
 #!/usr/bin/env bash
@@ -244,7 +224,6 @@ test_tool git "Git"
 test_tool docker "Docker Engine"
 test_tool python3 "Python 3"
 test_tool pwsh "PowerShell 7"
-test_tool terraform "Terraform"
 
 if [ -d "$HOME/venvs/portfolio" ]; then
     echo -e "[${GREEN}PASS${NC}] Python Virtual Environment: ~/venvs/portfolio active"
@@ -272,7 +251,7 @@ EOF
 chmod +x ~/verify-environment.sh
 ```
 
-### Step 9.2: Execute Check
+### Step 8.2: Execute Check
 ```bash
 ~/verify-environment.sh
 ```
@@ -280,54 +259,37 @@ chmod +x ~/verify-environment.sh
 
 ---
 
-## 10. Project Validation Runs
+## 9. Project Validation Runs
 Clone the repository, then run the automated test suite of each project:
 
 ```bash
 git clone https://github.com/roughrider22/roughrider22.git ~/portfolio
 ```
 
-### 10.1 Network Automation Lab
+### 9.1 Network Automation Lab
 ```bash
 cd ~/portfolio/network-automation
 source ~/venvs/portfolio/bin/activate
-pytest tests/ -v
+python -m pip install -r requirements.txt
+python -m pytest tests/ -v
 ```
-*Pass Criteria: 19 passed.*
+*Check the test summary for failures and skipped tests.*
 
-### 10.2 Windows Sysadmin Toolkit
+### 9.2 Windows Sysadmin Toolkit
 ```bash
 cd ~/portfolio/windows-sysadmin-toolkit
 pwsh -NoProfile -Command "Invoke-Pester -Path tests/ -Output Detailed"
 ```
-*Pass Criteria: 8 passed.*
+*Check the test summary for failures and skipped tests.*
 
-### 10.3 Identity & Cloud Engineering
-```bash
-cd ~/portfolio/identity-cloud
-source ~/venvs/portfolio/bin/activate
-pytest tests/ -v
-```
-*Pass Criteria: 24 passed.*
-
-### 10.4 ITSM Operational Playbooks
+### 9.3 ITSM Operational Playbooks
 ```bash
 cd ~/portfolio/itsm-playbooks
 python3 scripts/validate_playbooks.py
 ```
-*Pass Criteria: 10 playbooks verified, 0 broken links.*
+*Pass Criteria: Nine operational documents and the README pass validation with no broken links.*
 
-### 10.5 AI Agent Operations
-```bash
-cd ~/portfolio/ai-agent-operations
-source ~/venvs/portfolio/bin/activate
-pytest tests/ -v
-```
-*Pass Criteria: 55 passed.*
-
----
-
-## 11. Contingency & Troubleshooting Matrix
+## 10. Contingency & Troubleshooting Matrix
 
 | Symptom / Error | Root Cause | Corrective Action |
 | :--- | :--- | :--- |
@@ -339,7 +301,7 @@ pytest tests/ -v
 
 ---
 
-## 12. Authoritative References & Doctrine
+## 11. Authoritative References & Doctrine
 1. **ITIL 4 Framework:** [Axelos ITIL 4 Documentation](https://www.axelos.com/)
 2. **NIST SP 800-53 Rev. 5 & SP 800-61 Rev. 2:** [NIST Computer Security Resource Center](https://csrc.nist.gov/)
 3. **PCI DSS v4.0:** [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
@@ -349,5 +311,4 @@ pytest tests/ -v
 7. **Ansible Automation:** [Ansible Documentation](https://docs.ansible.com/ansible/latest/getting_started/index.html)
 8. **PowerShell on Linux:** [Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/install/install-ubuntu)
 9. **Pester Framework:** [Pester Documentation](https://pester.dev/docs/quick-start)
-10. **HashiCorp Terraform:** [Terraform CLI Documentation](https://developer.hashicorp.com/terraform/install)
-11. **Technical Writing Standard:** [ASD-STE100 Official Standard](https://asd-ste100.org/)
+10. **Technical Writing Standard:** [ASD-STE100 Official Standard](https://asd-ste100.org/)

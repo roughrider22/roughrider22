@@ -8,15 +8,19 @@ My experience ranges from maintaining enterprise infrastructure at a major inter
 
 I enjoy figuring out why systems fail, finding ways to prevent recurring problems, and automating the mundane tasks that consume more time than they should.
 
-Lately, I have been experimenting with AI agents, infrastructure automation, and virtualization in my homelab.
-
-## When a network outage slows down the parking payment processing
+## When a network outage slows down parking payments
 
 When the airport parking network had an outage, staff had to process payments manually. Drivers waited longer to get out.
 
 I worked with the network architect and engineers to identify single points of failure that could interrupt payment processing. We added redundant fiber links, corrected mismatched fiber connectors at both ends, eliminated daisy-chained switches, and upgraded uplinks from 1 Gbps to 10 Gbps to improve network resiliency and reduce congestion.
 
+[How we tested what happens when an uplink fails](case-studies/layer-2-resiliency/)
+
 ## Featured projects
+
+### [Moving employee VPN access from RSA to Azure SAML](identity-cloud/)
+
+During our VPN pilot, a test user couldn’t sign in. We checked the firewall and Azure logs to find out how far the request got.
 
 ### [Network automation](network-automation/)
 
@@ -32,12 +36,9 @@ What should the team do if the VPN goes down during a change? These nine playboo
 
 ## Home Lab
 
-I maintain an isolated virtual lab where I experiment with network segmentation, infrastructure automation, cybersecurity, and AI agents.
+I use my Home Lab to test network segmentation, virtualization and infrastructure automation.
 
 ![Example of an isolated lab behind a virtual firewall](assets/profile/lab.svg)
-
-- **[AI agent operations](ai-agent-operations/)** — I’m working on reducing the messages agents send each other while keeping an independent review. The prototypes cover policy checks, token limits, and process monitoring.
-- **[Identity migration](identity-cloud/)** — This lab uses 500 fictional VPN users to simulate a move to Entra ID without using employee records.
 
 ## Run the projects
 
