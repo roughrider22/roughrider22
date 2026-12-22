@@ -1,6 +1,6 @@
 # Enterprise ITSM & Security Operations Playbooks
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 [![Standard: ITIL 4](https://img.shields.io/badge/Standard-ITIL%204-green.svg)](https://www.axelos.com/)
 [![Security: NIST SP 800--53](https://img.shields.io/badge/Security-NIST%20800--53-red.svg)](https://csrc.nist.gov/)
 
@@ -16,7 +16,6 @@ This repository organizes operational documentation into five specialized operat
 itsm-playbooks/
 ├── .gitleaks.toml                     # Secret scanning rules and allowlists
 ├── .gitignore                         # Environment and build ignore rules
-├── LICENSE                            # MIT License
 ├── README.md                          # Repository documentation and index
 ├── change-management/                 # ITIL Change Enablement artifacts
 │   ├── emergency-change-rfc.md        # ECAB fast-track approval and PIR workflow
@@ -91,4 +90,4 @@ Expected exit code on success: `0`.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
