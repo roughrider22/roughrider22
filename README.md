@@ -10,11 +10,11 @@ I enjoy figuring out why systems fail, finding ways to prevent recurring problem
 
 Lately, I have been experimenting with AI agents, infrastructure automation, and virtualization in my homelab.
 
-## When a network outage slows down the parking lot
+## When a network outage slows down the parking payment processing
 
-When the airport parking network went down, staff had to process payments by hand. Drivers waited longer to get out.
+When the airport parking network had an outage, staff had to process payments manually. Drivers waited longer to get out.
 
-I worked with the network architect and engineers to identify where a single failure could interrupt payments. We added fiber uplinks so payment traffic had another path if a link failed.
+I worked with the network architect and engineers to identify single points of failure that could interrupt payment processing. We added redundant fiber links, corrected mismatched fiber connectors at both ends, eliminated daisy-chained switches, and upgraded uplinks from 1 Gbps to 10 Gbps to improve network resiliency and reduce congestion.
 
 ## Featured projects
 
@@ -30,9 +30,9 @@ Creating accounts one at a time gets old pretty quickly. These PowerShell script
 
 What should the team do if the VPN goes down during a change? These nine playbooks cover incidents, changes, and recovery. Teams can also use them to rehearse a response.
 
-## In my lab
+## Home Lab
 
-I run OPNsense in a Proxmox VM to separate my lab from my home network.
+I maintain an isolated virtual lab where I experiment with network segmentation, infrastructure automation, cybersecurity, and AI agents.
 
 ![Home network connects through an OPNsense VM on Proxmox to the lab network](assets/profile/lab.svg)
 
