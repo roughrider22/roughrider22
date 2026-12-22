@@ -70,7 +70,8 @@ def collect_device_facts(device_params: Dict[str, Any]) -> Dict[str, str]:
         raise RuntimeError("netmiko package is required to connect to live network devices.")
 
     with ConnectHandler(**device_params) as connection:
-        connection.enable()
+        if device_params.get("secret"):
+            connection.enable()
         prompt = connection.find_prompt()
         hostname = prompt.strip("#>")
         raw_output = connection.send_command("show version")
@@ -100,14 +101,17 @@ def main() -> None:
         default="device_inventory.csv",
         help="Path for output CSV file (default: device_inventory.csv)",
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--host", help="One authorized Cisco IOS lab device")
+    parser.add_argument("--username", help="SSH account for --host")
+    mode.add_argument(
         "--sample",
         action="store_true",
         help="Generate sample CSV from lab demonstration data without live hardware.",
     )
     args = parser.parse_args()
 
-    if args.sample or not NETMIKO_AVAILABLE:
+    if args.sample:
         print("[*] Running in demonstration mode (RFC 5737 documentation prefix 192.0.2.0/24)...")
         sample_output = """
 rtr01.lab uptime is 42 weeks, 3 days, 14 hours, 22 minutes
@@ -121,8 +125,22 @@ Processor board ID FJC0000A000
         print(f"[+] Fact collection exported to {args.output}")
         return
 
-    # Live connection template
-    print("[*] To connect to live inventory, supply credentials via environment or inventory.")
+    if not NETMIKO_AVAILABLE:
+        parser.error("Install Netmiko to read an IOS device")
+    if not args.username or not os.environ.get("IOS_PASSWORD"):
+        parser.error("--host requires --username and IOS_PASSWORD")
+    params = {
+        "host": args.host,
+        "device_type": "cisco_ios",
+        "username": args.username,
+        "password": os.environ["IOS_PASSWORD"],
+        "ssh_strict": True,
+        "system_host_keys": True,
+    }
+    if os.environ.get("IOS_ENABLE_SECRET"):
+        params["secret"] = os.environ["IOS_ENABLE_SECRET"]
+    facts = collect_device_facts(params)
+    write_facts_csv([facts], args.output)
 
 
 if __name__ == "__main__":
