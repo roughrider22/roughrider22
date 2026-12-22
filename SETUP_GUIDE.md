@@ -60,7 +60,7 @@ git --version && curl --version | head -n 1
 ```
 **Expected Output:** Git version (`git version 2.x`) and curl version (`curl 7.x` or `8.x`).
 
-*Field Note: If apt fails with a lock error (`Could not get lock /var/lib/dpkg/lock-frontend`), an automatic system update is in progress. Wait 60 seconds for background maintenance to release the lock, or verify with `ps aux | grep apt`.*
+*Note: If apt fails with a lock error (`Could not get lock /var/lib/dpkg/lock-frontend`), an automatic system update is in progress. Wait 60 seconds for background maintenance to release the lock, or verify with `ps aux | grep apt`.*
 
 ---
 
@@ -105,7 +105,7 @@ docker run --rm hello-world
 ```
 **Expected Output:** `Hello from Docker! This message shows that your installation appears to be working correctly.`
 
-*Field Note: Under WSL2, if systemd is disabled, run `sudo service docker start` manually or ensure `/etc/wsl.conf` includes `[boot]\nsystemd=true`.*
+*Note: Under WSL2, if systemd is disabled, run `sudo service docker start` manually or ensure `/etc/wsl.conf` includes `[boot]\nsystemd=true`.*
 
 ---
 
@@ -139,7 +139,7 @@ pytest --version
 ```
 **Expected Output:** `pytest 8.x.x` (or later) executed from `~/venvs/portfolio/bin/pytest`.
 
-*Field Note: Always check that your shell prompt shows `(portfolio)` before installing packages or executing test suites. If it does not, run `source ~/venvs/portfolio/bin/activate`.*
+*Note: Always check that your shell prompt shows `(portfolio)` before installing packages or executing test suites. If it does not, run `source ~/venvs/portfolio/bin/activate`.*
 
 ---
 
@@ -159,7 +159,7 @@ ansible --version
 ```
 **Expected Output:** Core version details matching `ansible [core 2.x.x]`.
 
-*Field Note: In lab environments without external switch access, Ansible playbooks can run in check mode (`--check`) against mock inventory without throwing transport errors.*
+*Note: In lab environments without external switch access, Ansible playbooks can run in check mode (`--check`) against mock inventory without throwing transport errors.*
 
 ---
 
@@ -189,7 +189,7 @@ pwsh -NoProfile -Command 'Get-Module -ListAvailable Pester | Select-Object Name,
 ```
 **Expected Output:** Pester module entry with version `5.x.x` or `6.x.x`.
 
-*Field Note: When writing Pester tests on Linux that interact with Active Directory cmdlets, mock the target cmdlets in the `BeforeAll` block using `function global:<CmdletName> {}` to allow tests to validate offline.*
+*Note: When writing Pester tests on Linux that interact with Active Directory cmdlets, mock the target cmdlets in the `BeforeAll` block using `function global:<CmdletName> {}` to allow tests to validate offline.*
 
 ---
 
@@ -210,7 +210,7 @@ terraform version
 ```
 **Expected Output:** `Terraform v1.x.x`.
 
-*Field Note: Run `terraform fmt -check` on code files before submitting to catch syntax or formatting deviations before test passes.*
+*Note: Run `terraform fmt -check` on code files before submitting to catch syntax or formatting deviations before test passes.*
 
 ---
 
