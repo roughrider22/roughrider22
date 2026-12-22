@@ -340,3 +340,28 @@ def test_audit_log_captures_all_events(engine):
     assert logs[1].allowed is False
     assert logs[1].agent_id == "agent-02"
     assert logs[1].status == EvaluationStatus.ESCALATION_DENIED.value
+
+
+def test_signing_key_required():
+    with pytest.raises(TypeError):
+        PolicyEngine()
+    with pytest.raises(ValueError):
+        PolicyEngine(hmac_secret=" ")
+
+
+def test_admin_denial_precedes_approval(engine):
+    command = "rm -rf /workspace/cache"
+    token = engine.generate_approval_token(command=command, operator_id="reviewer")
+    req = ActionRequest(agent_id="test", tier=AutonomyTier.TIER_2_GUARDED,
+                        category=ActionCategory.ADMIN, command=command, approval_token=token)
+    assert engine.evaluate(req).status == EvaluationStatus.ESCALATION_DENIED
+    assert not token.used
+
+
+def test_audit_omits_command_text(engine):
+    for command in ["echo password=synthetic_marker_123456", "echo synthetic_marker_123456"]:
+        req = ActionRequest(agent_id="test", tier=AutonomyTier.TIER_2_GUARDED,
+                            category=ActionCategory.READ, command=command)
+        engine.evaluate(req)
+    assert len(engine.get_audit_log()) == 2
+    assert "synthetic_marker" not in repr(engine.get_audit_log())

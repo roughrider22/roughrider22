@@ -144,11 +144,13 @@ class PolicyEngine:
 
     def __init__(
         self,
-        hmac_secret: str = "operational-governance-master-secret",
+        hmac_secret: str,
         allowed_workdirs: Optional[List[str]] = None,
         custom_destructive_patterns: Optional[List[str]] = None,
         custom_secret_patterns: Optional[List[str]] = None,
     ):
+        if not hmac_secret.strip():
+            raise ValueError("A signing key is required")
         self._secret = hmac_secret.encode("utf-8")
         self.allowed_workdirs = [
             os.path.abspath(p) for p in (allowed_workdirs or ["/workspace", "/tmp"])
@@ -263,7 +265,7 @@ class PolicyEngine:
                     request,
                     EvaluationStatus.BLOCKED,
                     False,
-                    f"Access to protected path '{request.target_path}' prohibited for Tier {request.tier.value}",
+                    f"Access to protected path prohibited for Tier {request.tier.value}",
                     now,
                 )
 
@@ -290,6 +292,16 @@ class PolicyEngine:
                 EvaluationStatus.ALLOWED,
                 True,
                 "Read-only action authorized for Tier 1",
+                now,
+            )
+
+        # Approval cannot grant a higher tier.
+        if request.tier == AutonomyTier.TIER_2_GUARDED and request.category == ActionCategory.ADMIN:
+            return self._record_decision(
+                request,
+                EvaluationStatus.ESCALATION_DENIED,
+                False,
+                "Admin operations prohibited for Tier 2 Guarded agents",
                 now,
             )
 
@@ -336,14 +348,6 @@ class PolicyEngine:
 
         # Check 5: Tier 2 (Guarded Automation) action constraints
         if request.tier == AutonomyTier.TIER_2_GUARDED:
-            if request.category == ActionCategory.ADMIN:
-                return self._record_decision(
-                    request,
-                    EvaluationStatus.ESCALATION_DENIED,
-                    False,
-                    "Admin operations prohibited for Tier 2 Guarded agents",
-                    now,
-                )
             return self._record_decision(
                 request,
                 EvaluationStatus.ALLOWED,
@@ -382,7 +386,7 @@ class PolicyEngine:
             agent_id=request.agent_id,
             tier=request.tier.value,
             category=request.category.value,
-            command=request.command,
+            command="[omitted]",
             status=status.value,
             allowed=allowed,
             reason=reason,

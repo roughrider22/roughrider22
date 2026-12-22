@@ -30,3 +30,6 @@ minversion = "7.0"
 addopts = "-ra -q --import-mode=importlib"
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["agent_ops", "agent_ops.*"]

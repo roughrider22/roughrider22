@@ -1,0 +1,39 @@
+name: Project checks
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ai-agent-operations, identity-cloud, itsm-playbooks]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - if: matrix.project == 'ai-agent-operations'
+        run: |
+          python -m pip install -e ".[dev]"
+          python -I -c "import agent_ops"
+      - if: matrix.project == 'identity-cloud'
+        run: python -m pip install pytest
+      - if: matrix.project != 'itsm-playbooks'
+        run: python -m pytest tests -q
+      - if: matrix.project == 'itsm-playbooks'
+        run: python scripts/validate_playbooks.py
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=identity-cloud/terraform init -backend=false
+      - run: terraform -chdir=identity-cloud/terraform validate
