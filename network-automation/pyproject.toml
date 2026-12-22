@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "MIT" }
 authors = [
-    { name = "Platform Engineering Team" }
+    { name = "roughrider22" }
 ]
 keywords = ["network", "automation", "cisco", "ios", "ansible", "netmiko", "discovery"]
 classifiers = [
@@ -41,3 +41,7 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
 addopts = "-v --strict-markers"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+py-modules = ["collect_facts", "ip_scan"]

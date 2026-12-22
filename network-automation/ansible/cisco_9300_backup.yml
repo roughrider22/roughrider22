@@ -10,13 +10,15 @@
   vars:
     backup_root: "/opt/network-backups"
     device_dir: "{{ backup_root }}/{{ inventory_hostname }}"
-    timestamp: "{{ lookup('pipe', 'date +%Y%m%d_%H%M%S') }}"
-    date_stamp: "{{ lookup('pipe', 'date +%Y-%m-%d') }}"
     backup_file: "{{ device_dir }}/{{ inventory_hostname }}_{{ timestamp }}.cfg"
     latest_file: "{{ device_dir }}/{{ inventory_hostname }}_latest.cfg"
     md5_file: "{{ device_dir }}/{{ inventory_hostname }}_{{ timestamp }}.md5"
 
   tasks:
+    - name: Capture one timestamp for this backup
+      ansible.builtin.set_fact:
+        timestamp: "{{ now(fmt='%Y%m%d_%H%M%S') }}"
+
     - name: Ensure local backup directory structure exists
       ansible.builtin.file:
         path: "{{ device_dir }}"
@@ -73,7 +75,7 @@
 
     - name: Record audit log entry in backup summary index
       ansible.builtin.lineinfile:
-        path: "{{ backup_root }}/backup_audit_{{ date_stamp }}.log"
+        path: "{{ backup_root }}/backup_audit_{{ timestamp[0:4] }}-{{ timestamp[4:6] }}-{{ timestamp[6:8] }}.log"
         create: yes
         mode: '0644'
         line: "[{{ timestamp }}] HOST: {{ inventory_hostname }} | SIZE: {{ cfg_stat.stat.size }} bytes | MD5: {{ cfg_stat.stat.checksum }} | STATUS: SUCCESS"

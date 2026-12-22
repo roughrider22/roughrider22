@@ -92,3 +92,12 @@ def test_cisco_9300_backup_playbook_wired_and_valid():
     task_names = [t.get("name", "") for t in playbook[0].get("tasks", [])]
     assert any("running-config" in n.lower() for n in task_names)
     assert any("backup" in n.lower() or "md5" in n.lower() for n in task_names)
+
+    assert "timestamp" in playbook[0]["tasks"][0]["ansible.builtin.set_fact"]
+    assert "timestamp" not in playbook[0]["vars"]
+    assert "lookup(" not in BACKUP_PLAYBOOK_PATH.read_text()
+
+
+def test_inventory_requires_credentials():
+    assert "vault_cisco_password | mandatory" in INVENTORY_PATH.read_text()
+    assert "host_key_checking = True" in (REPO_ROOT / "ansible.cfg").read_text()

@@ -91,5 +91,35 @@ def test_collect_device_facts_mocked():
 
         assert facts["ip"] == "192.0.2.1"
         assert facts["hostname"] == "rtr01.lab"
-        fake_conn.enable.assert_called_once()
+        fake_conn.enable.assert_not_called()
         fake_conn.send_command.assert_called_once_with("show version")
+
+
+def test_live_cli_uses_verified_ssh(monkeypatch, tmp_path):
+    import collect_facts as cli
+    out = tmp_path / "inventory.csv"
+    monkeypatch.setattr(sys, "argv", ["collect_facts", "--host", "192.0.2.1",
+                                    "--username", "lab", "--output", str(out)])
+    monkeypatch.setenv("IOS_PASSWORD", "fixture")
+    monkeypatch.setattr(cli, "NETMIKO_AVAILABLE", True)
+    with patch.object(cli, "collect_device_facts", return_value={"hostname": "lab"}) as collect:
+        cli.main()
+    args = collect.call_args.args[0]
+    assert args["host"] == "192.0.2.1" and args["username"] == "lab"
+    assert args["ssh_strict"] and args["system_host_keys"]
+    assert "lab" in out.read_text()
+
+
+def test_live_cli_never_substitutes_demo(monkeypatch, tmp_path):
+    import pytest
+    import collect_facts as cli
+    out = tmp_path / "inventory.csv"
+    monkeypatch.setattr(sys, "argv", ["collect_facts", "--host", "192.0.2.1",
+                                    "--username", "lab", "--output", str(out)])
+    monkeypatch.delenv("IOS_PASSWORD", raising=False)
+    for available in (True, False):
+        monkeypatch.setattr(cli, "NETMIKO_AVAILABLE", available)
+        with pytest.raises(SystemExit) as error:
+            cli.main()
+        assert error.value.code == 2
+        assert not out.exists()
