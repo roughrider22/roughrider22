@@ -122,11 +122,12 @@ The test suite covers:
 
 When an agent needs to execute a destructive command (for example, `rm -rf /workspace/cache`), the engine blocks execution with status `APPROVAL_REQUIRED`.
 
-1. Generate a signed approval token:
+1. Supply a random signing key through your secret manager as `AGENT_HMAC_KEY`. Keep it out of source control. Tier 2 cannot perform administrative actions, even with approval. Audit records omit command text.
 ```python
+import os
 from agent_ops import PolicyEngine
 
-engine = PolicyEngine(hmac_secret="your-production-secret")
+engine = PolicyEngine(hmac_secret=os.environ["AGENT_HMAC_KEY"])
 token = engine.generate_approval_token(
     command="rm -rf /workspace/cache",
     operator_id="operator-alice",

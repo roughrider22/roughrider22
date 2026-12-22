@@ -2,4 +2,6 @@ tenant_id                      = "00000000-0000-0000-0000-000000000000"
 vpn_app_name                   = "Enterprise-VPN-Gateway-SAML"
 vpn_gateway_fqdn               = "vpn.corp.example.com"
 notification_email             = "identity-admin@corp.example.com"
-conditional_access_policy_state = "enabled"
+conditional_access_policy_state = "enabledForReportingButNotEnforced"
+
+emergency_access_user_ids = []

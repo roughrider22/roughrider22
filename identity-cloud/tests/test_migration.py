@@ -448,3 +448,14 @@ class TestCLIExecution:
         ]
         result = subprocess.run(cmd, capture_output=True, text=True, check=False)
         assert result.returncode == 2
+
+
+def test_no_live_reports(tmp_path, synthetic_csv_path, repo_root):
+    report = tmp_path / "result.json"
+    with pytest.raises(ValueError, match="dry-run"):
+        run_migration(synthetic_csv_path, report, dry_run=False)
+    result = subprocess.run([sys.executable, str(repo_root / "scripts/migrate_vpn_users.py"),
+                             "--csv-path", str(synthetic_csv_path), "--report-path", str(report),
+                             "--execute"], capture_output=True, text=True)
+    assert result.returncode == 2 and "--execute" in result.stderr
+    assert not report.exists()

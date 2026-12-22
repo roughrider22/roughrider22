@@ -118,6 +118,13 @@ resource "azuread_conditional_access_policy" "vpn_mfa_policy" {
   display_name = "CA-VPN-Gateway-Require-MFA"
   state        = var.conditional_access_policy_state
 
+  lifecycle {
+    precondition {
+      condition     = var.conditional_access_policy_state != "enabled" || length(var.emergency_access_user_ids) > 0
+      error_message = "Specify emergency access user object IDs before enabling enforcement."
+    }
+  }
+
   conditions {
     client_app_types = ["all"]
 
@@ -128,6 +135,7 @@ resource "azuread_conditional_access_policy" "vpn_mfa_policy" {
     }
 
     users {
+      excluded_users = var.emergency_access_user_ids
       included_groups = [
         azuread_group.vpn_groups["VPN-MFA-Enforced"].object_id
       ]

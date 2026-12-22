@@ -3,7 +3,7 @@
 
 Parses synthetic/on-premises VPN user inventories, validates identity attributes,
 enforces RBAC group mapping, generates Microsoft Graph API $batch payloads,
-simulates or executes tenant provisioning, and writes a comprehensive audit report.
+simulates tenant provisioning, and writes a comprehensive audit report.
 """
 
 from __future__ import annotations
@@ -317,7 +317,9 @@ def run_migration(
     enforce_mfa: bool = True,
     group_map: Optional[Dict[str, str]] = None,
 ) -> MigrationAuditReport:
-    """Execute the end-to-end migration pipeline and write audit report."""
+    """Build a simulation report without contacting a tenant."""
+    if dry_run is not True:
+        raise ValueError("Only dry-run simulations are supported")
     start_time = time.time()
     logger.info("Initiating VPN migration run (dry_run=%s, csv_path=%s)", dry_run, csv_path)
 
@@ -362,7 +364,7 @@ def run_migration(
     )
     logger.info("Constructed %d Microsoft Graph $batch payloads (batch_size=%d)", len(batches), batch_size)
 
-    # 5. Execute or simulate
+    # 5. Simulate Graph responses
     success_count, fail_count = simulate_graph_execution(batches)
 
     duration = round(time.time() - start_time, 4)
@@ -375,7 +377,7 @@ def run_migration(
 
     report = MigrationAuditReport(
         generated_at=datetime.now(timezone.utc).isoformat(),
-        execution_mode="DRY_RUN" if dry_run else "LIVE",
+        execution_mode="DRY_RUN",
         tenant_id=tenant_id,
         summary={
             "total_records_processed": len(raw_records),
@@ -435,11 +437,6 @@ def build_cli_parser() -> argparse.ArgumentParser:
         help="Entra ID tenant ID.",
     )
     parser.add_argument(
-        "--execute",
-        action="store_true",
-        help="Run in live execution mode instead of dry-run simulation.",
-    )
-    parser.add_argument(
         "--disable-mfa-enforce-group",
         action="store_true",
         help="Disable automatic membership addition to VPN-MFA-Enforced baseline group.",
@@ -467,7 +464,7 @@ def main() -> int:
         report = run_migration(
             csv_path=args.csv_path,
             report_path=args.report_path,
-            dry_run=not args.execute,
+            dry_run=True,
             batch_size=args.batch_size,
             tenant_id=args.tenant_id,
             enforce_mfa=not args.disable_mfa_enforce_group,

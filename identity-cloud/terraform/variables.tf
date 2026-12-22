@@ -25,7 +25,7 @@ variable "notification_email" {
 variable "conditional_access_policy_state" {
   description = "Enforcement state of the Conditional Access Policy (enabled, disabled, enabledForReportingButNotEnforced)."
   type        = string
-  default     = "enabled"
+  default     = "enabledForReportingButNotEnforced"
   validation {
     condition     = contains(["enabled", "disabled", "enabledForReportingButNotEnforced"], var.conditional_access_policy_state)
     error_message = "The policy state must be 'enabled', 'disabled', or 'enabledForReportingButNotEnforced'."
@@ -50,5 +50,18 @@ variable "security_groups" {
     "VPN-Standard" = {
       description = "Standard corporate user profile granting access to internal collaboration and corporate tools."
     }
+  }
+}
+
+variable "emergency_access_user_ids" {
+  description = "Object IDs of emergency access users excluded from the VPN policy."
+  type        = set(string)
+  default     = []
+  nullable    = false
+  validation {
+    condition = alltrue([for id in var.emergency_access_user_ids :
+      can(regex("(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", id)) && id != "00000000-0000-0000-0000-000000000000"
+    ])
+    error_message = "Use nonzero user object IDs."
   }
 }
