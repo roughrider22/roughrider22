@@ -44,7 +44,7 @@ Describe "New-ADUserBatch" {
             Mock Add-ADGroupMember {}
 
             $testUsers = @(
-                [PSCustomObject]@{ SamAccountName = "asmith"; GivenName = "Alice"; Surname = "Smith"; Department = "Finance" }
+                [PSCustomObject]@{ SamAccountName = "asmith"; GivenName = "Alice"; Surname = "Smith"; Department = "Finance"; InitialPassword = (ConvertTo-SecureString ([guid]::NewGuid().ToString()) -AsPlainText -Force) }
             )
 
             $results = & $script:ScriptPath -Users $testUsers -GroupName "Finance-Users"
@@ -55,5 +55,14 @@ Describe "New-ADUserBatch" {
             Should -Invoke -CommandName New-ADUser -Times 1 -Exactly
             Should -Invoke -CommandName Add-ADGroupMember -Times 1 -Exactly
         }
+    }
+
+    It "Rejects missing initial credentials before provisioning" {
+        Mock Get-ADUser {}
+        Mock New-ADUser {}
+        $user = [PSCustomObject]@{ SamAccountName = "test"; GivenName = "Example"; Surname = "User" }
+        $result = & $script:ScriptPath -Users @($user)
+        $result.Status | Should -Be "Failed"
+        Should -Invoke -CommandName New-ADUser -Times 0 -Exactly
     }
 }
