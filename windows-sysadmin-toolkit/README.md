@@ -14,7 +14,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This toolkit automates core Windows Server and Active Directory administrative workflows, eliminating manual GUI operations (RSAT, Hyper-V Manager) that introduce identity drift and server misconfigurations. It provides four production-grade PowerShell modules for batch user provisioning, stale account lifecycle remediation, server role baseline enforcement, and Generation 2 Hyper-V virtual machine deployment. All modules support `-WhatIf` / `-Confirm` safety switches and execute without third-party dependencies. Operational readiness is confirmed when all 8 Pester unit tests pass with zero failures.
+I use these scripts to review proposed changes before creating accounts, disabling stale accounts, installing server features or creating a VM. The tests use mocks. Run the examples in a lab first.
 
 ---
 
@@ -50,7 +50,7 @@ windows-sysadmin-toolkit/
 ## 4. Step-by-Step Execution Procedures
 
 ### Step 4.1: Batch User Provisioning (`New-ADUserBatch.ps1`)
-Ingest a collection of user objects and create accounts with baseline security group mapping:
+Supply a separate SecureString for each new account. If you import a CSV, attach the password in memory from a secure source. Keep passwords out of the CSV.
 ```powershell
 # Define onboarding payload
 $newHires = @(
@@ -66,7 +66,8 @@ $newHires = @(
 # Execute dry-run preview first
 .\scripts\New-ADUserBatch.ps1 -Users $newHires -GroupName "Domain Users" -WhatIf
 
-# Execute production provisioning
+$newHires[0] | Add-Member -NotePropertyName InitialPassword -NotePropertyValue (Read-Host "Initial password" -AsSecureString)
+# Create the example account after reviewing the preview
 .\scripts\New-ADUserBatch.ps1 -Users $newHires -GroupName "Domain Users"
 ```
 
@@ -105,7 +106,7 @@ Execute the Pester test suite to validate command binding, error handling, param
 ```powershell
 pwsh -NoProfile -Command "Invoke-Pester -Path tests/ -Output Detailed"
 ```
-**Pass Criteria:** 8 passed, 0 failed across all 4 test files.
+**Pass Criteria:** All tests pass across all 4 test files.
 
 ---
 

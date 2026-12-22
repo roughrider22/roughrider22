@@ -35,4 +35,11 @@ Describe "Install-ServerRoleBaseline" {
             Should -Invoke -CommandName Install-WindowsFeature -Times 1 -Exactly
         }
     }
+
+    It "Requests only the two baseline features by default" {
+        Mock Get-WindowsFeature { [PSCustomObject]@{ Installed = $true } }
+        $results = & $script:ScriptPath
+        $results.Count | Should -Be 2
+        Should -Invoke -CommandName Get-WindowsFeature -Times 2 -Exactly
+    }
 }

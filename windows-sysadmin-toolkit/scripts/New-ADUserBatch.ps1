@@ -2,12 +2,10 @@
 .SYNOPSIS
     Provisions Active Directory users from input objects or CSV data.
 .DESCRIPTION
-    Validates input fields, checks for duplicate accounts, generates secure passwords,
+    Validates input fields, checks for duplicate accounts, requires a secure initial password for each new user,
     creates accounts, and assigns baseline security groups.
 .PARAMETER Users
-    An array of PSCustomObjects containing SamAccountName, GivenName, Surname, Department, Path.
-.PARAMETER DefaultPassword
-    A secure string for initial account creation.
+    An array of PSCustomObjects containing SamAccountName, GivenName, Surname, Department, Path, and InitialPassword (SecureString).
 .PARAMETER GroupName
     An optional AD security group to add new users to.
 #>
@@ -17,18 +15,11 @@ param (
     [array]$Users,
 
     [Parameter(Mandatory = $false)]
-    [System.Security.SecureString]$DefaultPassword,
-
-    [Parameter(Mandatory = $false)]
     [string]$GroupName = "Domain Users"
 )
 
 begin {
     $results = [System.Collections.Generic.List[PSCustomObject]]::new()
-    
-    if (-not $DefaultPassword) {
-        $DefaultPassword = ConvertTo-SecureString "TempP@ssw0rd!2026" -AsPlainText -Force
-    }
 }
 
 process {
@@ -63,6 +54,9 @@ process {
 
         if ($PSCmdlet.ShouldProcess($user.SamAccountName, "Create AD User")) {
             try {
+                if ($user.InitialPassword -isnot [System.Security.SecureString] -or $user.InitialPassword.Length -eq 0) {
+                    throw "Supply a nonempty SecureString in InitialPassword for each new account."
+                }
                 $userParams = @{
                     SamAccountName        = $user.SamAccountName
                     UserPrincipalName     = "$($user.SamAccountName)@contoso.local"
@@ -70,7 +64,7 @@ process {
                     GivenName             = $user.GivenName
                     Surname               = $user.Surname
                     Department            = $user.Department
-                    AccountPassword       = $DefaultPassword
+                    AccountPassword       = $user.InitialPassword
                     Enabled               = $true
                     ChangePasswordAtLogon = $true
                 }

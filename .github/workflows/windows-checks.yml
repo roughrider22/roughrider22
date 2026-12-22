@@ -1,0 +1,17 @@
+name: Windows toolkit checks
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pester:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - shell: pwsh
+        working-directory: windows-sysadmin-toolkit
+        run: |
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester -Path ./tests -CI -Output Detailed
