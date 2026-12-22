@@ -191,4 +191,4 @@ If the agent process crashes, the watchdog calculates exponential backoff and re
 
 ## 8. License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](../LICENSE) for details.
