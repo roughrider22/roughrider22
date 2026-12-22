@@ -1,5 +1,5 @@
 # Pinned runtime and testing dependencies for network-automation
-# Generated via uv pip compile (Python 3.14 target, compatible with 3.10+)
+# Requires Python 3.13 or newer.
 
 # Core runtime dependencies
 ansible-core==2.22.0
@@ -36,4 +36,4 @@ pathspec==1.1.1
 pygments==2.21.0
 markdown-it-py==4.3.0
 mdurl==0.1.2
-ansible-lint==25.11.1
+ansible-lint==26.11.1
