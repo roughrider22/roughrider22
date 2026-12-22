@@ -1,37 +1,44 @@
-# Yahya Ozer — Systems Administrator, Network & Infrastructure Automation Engineer
+![Yahya Ozer — Infrastructure Engineer](assets/profile/banner.png)
 
-Welcome to my page! I build and test tools for systems administration, network automation, hybrid identity, and IT service management (ITSM).
-(*** Hybrid identity means Active Directory and Entra ID **)
+# Infrastructure Engineer | IT Operations | Automation
 
-Each project solves one operations problem.
-Each project has automated checks.
-Each project refers to a named standard.
+I have spent the past nine years working across network engineering, systems administration, cybersecurity, and IT operations.
 
---------------------------------------
+My experience ranges from maintaining enterprise infrastructure at a major international airport to serving as a technical subject matter expert in the U.S. Army Reserve. I advise leadership, mentor IT professionals, and lead technical teams.
 
-## Engineering Domain & Project Catalog
+I enjoy figuring out why systems fail, finding ways to prevent recurring problems, and automating the mundane tasks that consume more time than they should.
 
-| Engineering Domain | Project | Core Operations & Problem Solved | Primary Toolchain | Automated Verification | Enterprise Mapping |
-|---|---|---|---|---|---|
-| **Systems Administration** | [windows-sysadmin-toolkit](windows-sysadmin-toolkit/) | Active Directory lifecycle, service health auditing, local admin enumeration, CIS baseline compliance | PowerShell 7 (pwsh), Pester | 8/8 Pester tests passed (mocked AD cmdlets, Linux/Windows) | CIS Benchmarks, NIST SP 800-53 (IA-4, CM-2) |
-| **Network Engineering / NetDevOps** | [network-automation](network-automation/) | Subnet IP discovery, device classification, inventory generation, baseline config audits | Python, Ansible, Docker | 19/19 Pytest passed, structured JSON audit logs | NIST SP 800-53 (CM-8 Component Inventory) |
-| **Cloud & Identity Engineering** | [identity-cloud](identity-cloud/) | Simulated migration of 500 synthetic VPN users to cloud IdP, SAML/MFA enforcement, RBAC | Python, Terraform, Entra ID / Azure AD | 24/24 Pytest passed, compliance audit report JSON | NIST SP 800-53 (AC-2, PS-4), SOC 2 (CC6.2, CC6.3) |
-| **IT Service Management (ITSM)** | [itsm-playbooks](itsm-playbooks/) | Standard & emergency change models, ransomware containment, user offboarding, disaster recovery | Markdown, Mermaid | 10/10 playbooks validated, 10 diagrams syntax-checked, 47 links verified | ITIL 4, NIST SP 800-61, PCI DSS v4.0 (Req 7.2), GDPR (Art 33) |
-| **Platform & AI Operations** | [ai-agent-operations](ai-agent-operations/) | Autonomous agent token governance, least-privilege tool execution, heartbeat monitoring sentinels | Python, Bash, Pytest | 55/55 Pytest passed (policy engine, token governor, watchdog) | NIST SP 800-53 (AC-6, AU-2), Cost Governance |
+Lately, I have been experimenting with AI agents, infrastructure automation, and virtualization in my homelab.
 
----
+## When a network outage slows down the parking lot
 
-## Quality, Security & Compliance Baseline
+When the airport parking network went down, staff had to process payments by hand. Drivers waited longer to get out.
 
-These checks passed on 2026-11-30:
-* **Tests:** All 106 automated tests pass (98 pytest, 8 Pester). The validator passes all 10 playbooks.
-* **Secrets:** Gitleaks scans the git history. It found no real secrets. Two fake keys are test fixtures.
-* **License:** Each project has an MIT license file.
-* **Language:** The documents use short sentences and the active voice.
-* **Sources:** The documents cite vendor documents and public standards.
+I worked with the network architect and engineers to identify where a single failure could interrupt payments. We added fiber uplinks so payment traffic had another path if a link failed.
 
----
+## Featured projects
 
-## Homelab Environment
+### [Network automation](network-automation/)
 
-* **Lab Setup Guide:** [Step-by-Step Environment Setup Guide](SETUP_GUIDE.md)
+Which hosts respond? What hardware is in the rack? These Python tools check a subnet and turn Cisco IOS output into a CSV inventory. Ansible playbooks back up Catalyst 9300 configurations and apply baseline settings.
+
+### [Windows administration](windows-sysadmin-toolkit/)
+
+Creating accounts one at a time gets old pretty quickly. These PowerShell scripts create Active Directory accounts in batches, flag stale accounts, and provision Hyper-V virtual machines.
+
+### [IT operations playbooks](itsm-playbooks/)
+
+What should the team do if the VPN goes down during a change? These nine playbooks cover incidents, changes, and recovery. Teams can also use them to rehearse a response.
+
+## In my lab
+
+I run OPNsense in a Proxmox VM to separate my lab from my home network.
+
+![Home network connects through an OPNsense VM on Proxmox to the lab network](assets/profile/lab.svg)
+
+- **[AI agent operations](ai-agent-operations/)** — I’m working on reducing the messages agents send each other while keeping an independent review. The prototypes cover policy checks, token limits, and process monitoring.
+- **[Identity migration](identity-cloud/)** — This lab uses 500 fictional VPN users to simulate a move to Entra ID without using employee records.
+
+## Run the projects
+
+The [setup guide](SETUP_GUIDE.md) covers the Ubuntu and WSL2 test environment. The [GitHub Actions workflow](.github/workflows/network-automation.yml) checks network automation only.
