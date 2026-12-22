@@ -1,13 +1,13 @@
-# roughrider22 — Systems Administrator, Network & Infrastructure Automation Engineer
+# Yahya Ozer — Systems Administrator, Network & Infrastructure Automation Engineer
 
-I build and test tools for systems administration, network automation, hybrid identity, and IT service management (ITSM).
-Hybrid identity means Active Directory and Entra ID.
+Welcome to my page! I build and test tools for systems administration, network automation, hybrid identity, and IT service management (ITSM).
+(*** Hybrid identity means Active Directory and Entra ID **)
 
 Each project solves one operations problem.
 Each project has automated checks.
 Each project refers to a named standard.
 
----
+--------------------------------------
 
 ## Engineering Domain & Project Catalog
 
