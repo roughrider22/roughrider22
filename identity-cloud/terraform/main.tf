@@ -51,7 +51,7 @@ resource "azuread_application" "vpn_gateway" {
     description          = "Administrator role for privileged network management."
     display_name         = "VPN Administrator"
     id                   = "00000000-0000-0000-0000-000000000001"
-    is_enabled           = true
+    enabled              = true
     value                = "vpn.admin"
   }
 
@@ -60,7 +60,7 @@ resource "azuread_application" "vpn_gateway" {
     description          = "Engineering role for development and staging infrastructure access."
     display_name         = "VPN Engineer"
     id                   = "00000000-0000-0000-0000-000000000002"
-    is_enabled           = true
+    enabled              = true
     value                = "vpn.engineer"
   }
 
@@ -69,7 +69,7 @@ resource "azuread_application" "vpn_gateway" {
     description          = "Standard role for general corporate internal network access."
     display_name         = "VPN Standard User"
     id                   = "00000000-0000-0000-0000-000000000003"
-    is_enabled           = true
+    enabled              = true
     value                = "vpn.user"
   }
 }
