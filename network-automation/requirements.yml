@@ -1,4 +1,0 @@
----
-collections:
-  - name: cisco.ios
-    version: ">=9.0.0"
