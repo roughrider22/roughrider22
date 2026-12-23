@@ -1,0 +1,19 @@
+---
+# offline_become_check.yml - Offline check that the inventory passwords resolve.
+# Uses a local connection, so no device is contacted. The inventory and its
+# become settings are used unchanged. Output shows only booleans and lengths,
+# never the password values.
+- name: Offline check of CISCO_PASSWORD and CISCO_ENABLE_PASSWORD resolution
+  hosts: cisco
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Report whether the login and enable passwords resolved
+      ansible.builtin.debug:
+        msg:
+          cisco_password_resolved: "{{ ansible_ssh_pass is string and (ansible_ssh_pass | length) > 0 }}"
+          cisco_password_length: "{{ ansible_ssh_pass | length }}"
+          cisco_enable_password_resolved: "{{ ansible_become_password is string and (ansible_become_password | length) > 0 }}"
+          cisco_enable_password_length: "{{ ansible_become_password | length }}"
+          become_enabled: "{{ ansible_become | bool }}"
+          become_method: "{{ ansible_become_method }}"
