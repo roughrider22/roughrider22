@@ -33,7 +33,7 @@ This toolkit provides deterministic, repeatable discovery and hardening to maint
 ```
 automation/network/
 ├── scripts/
-│   ├── ip_scan.py              # Multithreaded ICMP ping sweeper (stdlib only)
+│   ├── ip_scan.py              # Multithreaded ICMP ping sweeper (uses system ping binary)
 │   └── collect_facts.py        # Cisco IOS show-version parser and CSV generator
 ├── ansible/
 │   ├── inventory.ini           # Staging inventory using RFC 5737 documentation IPs
@@ -79,10 +79,11 @@ Offline sample demonstration mode (no device connection required):
 python3 scripts/collect_facts.py --sample --output device_inventory.csv
 ```
 
-Live Netmiko collection against a target device (credentials read strictly from environment variables):
+Live Netmiko collection against a target device (credentials read strictly from environment variables; `collect_facts.py` requires `CISCO_PASSWORD` and uses `CISCO_ENABLE_PASSWORD` only if set):
 ```bash
 read -rsp 'CISCO_PASSWORD: ' CISCO_PASSWORD && export CISCO_PASSWORD
-read -rsp 'CISCO_ENABLE_PASSWORD: ' CISCO_ENABLE_PASSWORD && export CISCO_ENABLE_PASSWORD
+# Optional: set CISCO_ENABLE_PASSWORD only if enable mode is needed
+read -rsp 'CISCO_ENABLE_PASSWORD (optional): ' CISCO_ENABLE_PASSWORD && export CISCO_ENABLE_PASSWORD
 python3 scripts/collect_facts.py --host 192.0.2.1 --username admin --device-type cisco_ios --output device_inventory.csv
 ```
 *Verification:*
@@ -97,7 +98,7 @@ read -rsp 'CISCO_PASSWORD: ' CISCO_PASSWORD && export CISCO_PASSWORD   # hidden 
 read -rsp 'CISCO_ENABLE_PASSWORD: ' CISCO_ENABLE_PASSWORD && export CISCO_ENABLE_PASSWORD   # hidden input
 ansible-playbook -i ansible/inventory.ini ansible/baseline.yml --check
 ```
-The inventory reads the device login password from the CISCO_PASSWORD environment variable and the enable password from the CISCO_ENABLE_PASSWORD environment variable. Neither has a fallback password. If either variable is not set or is empty, the playbook stops with an error.
+The Ansible inventory requires both `CISCO_PASSWORD` and `CISCO_ENABLE_PASSWORD`. The inventory reads the device login password from the CISCO_PASSWORD environment variable and the enable password from the CISCO_ENABLE_PASSWORD environment variable. Neither has a fallback password. If either variable is not set or is empty, the playbook stops with an error.
 The enable become plugin needs the ansible.netcommon collection version 8.8.1 or later, which requirements.yml requires. Install collections with requirements.yml before running the playbook.
 *Expected Output:* When the lab devices are reachable, summary lines with `failed=0` across all targeted hosts.
 
