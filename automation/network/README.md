@@ -14,7 +14,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This repository delivers an automated network discovery and device baselining capability for enterprise campus and lab networks. It eliminates manual CLI inventory tracking and configuration drift by providing two Python-based discovery utilities and an Ansible-driven Cisco IOS baseline playbook. All components run without external binary dependencies and execute in under 3 minutes across target subnets. Operational validation is confirmed when all 19 unit tests in the test suite pass with zero errors.
+Bottom Line Up Front: This repository delivers an automated network discovery and device baselining capability for enterprise campus and lab networks. It eliminates manual CLI inventory tracking and configuration drift by providing two Python-based discovery utilities and an Ansible-driven Cisco IOS baseline playbook. The ip_scan.py utility avoids third-party scanners such as nmap/fping and uses the standard system ping binary, executing in under 3 minutes across target subnets. Operational validation is confirmed when all 19 unit tests in the test suite pass with zero errors.
 
 ---
 
@@ -72,9 +72,18 @@ python3 scripts/ip_scan.py 192.0.2.0/28 --workers 10 --timeout 1.0
 ```
 
 ### Step 4.3: Extract Hardware Facts to Inventory CSV
-Parse operational telemetry (model, serial, software version, uptime) and export to CSV:
+Parse operational telemetry (model, serial, software version, uptime) and export to CSV.
+
+Offline sample demonstration mode (no device connection required):
 ```bash
 python3 scripts/collect_facts.py --sample --output device_inventory.csv
+```
+
+Live Netmiko collection against a target device (credentials read strictly from environment variables):
+```bash
+read -rsp 'CISCO_PASSWORD: ' CISCO_PASSWORD && export CISCO_PASSWORD
+read -rsp 'CISCO_ENABLE_PASSWORD: ' CISCO_ENABLE_PASSWORD && export CISCO_ENABLE_PASSWORD
+python3 scripts/collect_facts.py --host 192.0.2.1 --username admin --device-type cisco_ios --output device_inventory.csv
 ```
 *Verification:*
 ```bash

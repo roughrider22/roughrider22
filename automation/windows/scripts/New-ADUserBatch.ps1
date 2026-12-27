@@ -12,6 +12,8 @@
     for the password with a secure prompt and stops if no password is entered.
 .PARAMETER GroupName
     An optional AD security group to add new users to.
+.PARAMETER Domain
+    An optional AD domain suffix for the UserPrincipalName. Default contoso.local.
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param (
@@ -22,7 +24,10 @@ param (
     [System.Security.SecureString]$DefaultPassword,
 
     [Parameter(Mandatory = $false)]
-    [string]$GroupName = "Domain Users"
+    [string]$GroupName = "Domain Users",
+
+    [Parameter(Mandatory = $false)]
+    [string]$Domain = "contoso.local"
 )
 
 begin {
@@ -75,7 +80,7 @@ process {
             try {
                 $userParams = @{
                     SamAccountName        = $user.SamAccountName
-                    UserPrincipalName     = "$($user.SamAccountName)@contoso.local"
+                    UserPrincipalName     = "$($user.SamAccountName)@$Domain"
                     Name                  = "$($user.GivenName) $($user.Surname)"
                     GivenName             = $user.GivenName
                     Surname               = $user.Surname

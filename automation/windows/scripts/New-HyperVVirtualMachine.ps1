@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Provisions a Generation 2 Hyper-V virtual machine with dynamic memory and secure boot.
+    Provisions a Generation 2 Hyper-V virtual machine with dynamic memory.
 .DESCRIPTION
     Creates a new dynamic VHDX, initializes the VM with CPU and memory limits,
-    connects to a virtual switch, and configures firmware baseline.
+    and connects to a virtual switch.
 .PARAMETER VMName
     The name of the new virtual machine.
 .PARAMETER VHDXPath
