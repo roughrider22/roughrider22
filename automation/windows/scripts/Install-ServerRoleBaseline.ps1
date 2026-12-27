@@ -9,7 +9,7 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param (
     [Parameter(Mandatory = $false)]
-    [string[]]$Features = @("RSAT-AD-PowerShell", "BitLocker", "Telnet-Client")
+    [string[]]$Features = @("RSAT-AD-PowerShell", "BitLocker")
 )
 
 process {

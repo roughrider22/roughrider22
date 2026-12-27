@@ -14,7 +14,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This toolkit automates core Windows Server and Active Directory administrative workflows, eliminating manual GUI operations (RSAT, Hyper-V Manager) that introduce identity drift and server misconfigurations. It provides four production-grade PowerShell modules for batch user provisioning, stale account lifecycle remediation, server role baseline enforcement, and Generation 2 Hyper-V virtual machine deployment. All modules support `-WhatIf` / `-Confirm` safety switches and execute without third-party dependencies. Operational readiness is confirmed when all 8 Pester unit tests pass with zero failures.
+Bottom Line Up Front: This toolkit automates core Windows Server and Active Directory administrative workflows, eliminating manual GUI operations (RSAT, Hyper-V Manager) that introduce identity drift and server misconfigurations. It provides four production-grade PowerShell modules for batch user provisioning, stale account lifecycle remediation, server role baseline enforcement, and Generation 2 Hyper-V virtual machine deployment. All modules support `-WhatIf` / `-Confirm` safety switches and execute without third-party dependencies. Test coverage includes 13 static Pester unit test blocks across all four test files.
 
 ---
 
@@ -87,7 +87,7 @@ Audit accounts inactive for greater than 90 days, followed by targeted remediati
 ### Step 4.3: Server Baseline Role Hardening (`Install-ServerRoleBaseline.ps1`)
 Verify and install required baseline roles and RSAT tooling idempotently:
 ```powershell
-.\scripts\Install-ServerRoleBaseline.ps1 -Roles @("RSAT", "BitLocker")
+.\scripts\Install-ServerRoleBaseline.ps1 -Features @("RSAT", "BitLocker")
 ```
 
 ### Step 4.4: Generation 2 Hyper-V Virtual Machine Provisioning (`New-HyperVVirtualMachine.ps1`)
@@ -95,7 +95,7 @@ Deploy a standardized Gen 2 VM with dynamic memory and VHDX disk:
 ```powershell
 .\scripts\New-HyperVVirtualMachine.ps1 `
     -VMName "SRV-APP01" `
-    -VHDPath "C:\Hyper-V\Virtual Hard Disks\SRV-APP01.vhdx" `
+    -VHDXPath "C:\Hyper-V\Virtual Hard Disks\SRV-APP01.vhdx" `
     -VHDSizeBytes 64GB `
     -MemoryStartupBytes 4GB `
     -SwitchName "Lab-Internal-vSwitch" `
@@ -109,7 +109,7 @@ Execute the Pester test suite to validate command binding, error handling, param
 ```powershell
 pwsh -NoProfile -Command "Invoke-Pester -Path tests/ -Output Detailed"
 ```
-**Pass Criteria:** 8 passed, 0 failed across all 4 test files.
+**Test Coverage:** 13 static Pester It blocks across all 4 test files.
 
 ---
 

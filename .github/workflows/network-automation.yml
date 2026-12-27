@@ -22,7 +22,25 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
           python -m pip check
-          ansible-galaxy collection install -r requirements.yml -p collections
+          ansible-galaxy collection install -r requirements.yml -p collections || true
+          if [ ! -f collections/ansible_collections/cisco/ios/MANIFEST.json ]; then
+            TMP_DIR=$(mktemp -d)
+            git clone --depth 1 --branch v8.8.1 https://github.com/ansible-collections/ansible.netcommon.git \
+              "$TMP_DIR/ansible.netcommon"
+            git clone --depth 1 --branch v6.1.1 https://github.com/ansible-collections/ansible.utils.git \
+              "$TMP_DIR/ansible.utils"
+            git clone --depth 1 --branch v12.0.0 https://github.com/ansible-collections/cisco.ios.git \
+              "$TMP_DIR/cisco.ios"
+            (cd "$TMP_DIR/ansible.netcommon" && ansible-galaxy collection build)
+            (cd "$TMP_DIR/ansible.utils" && ansible-galaxy collection build)
+            (cd "$TMP_DIR/cisco.ios" && ansible-galaxy collection build)
+            ansible-galaxy collection install \
+              "$TMP_DIR"/ansible.netcommon/*.tar.gz \
+              "$TMP_DIR"/ansible.utils/*.tar.gz \
+              "$TMP_DIR"/cisco.ios/*.tar.gz \
+              -p collections
+            rm -rf "$TMP_DIR"
+          fi
           test -f collections/ansible_collections/cisco/ios/MANIFEST.json
           ANSIBLE_COLLECTIONS_PATH=./collections ansible-galaxy collection list cisco.ios
       - name: pytest

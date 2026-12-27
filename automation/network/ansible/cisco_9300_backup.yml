@@ -83,6 +83,7 @@
   hosts: localhost
   gather_facts: no
   vars:
+    enable_nightly_cron: false
     ansible_dir: "/etc/ansible"
     backup_playbook: "{{ ansible_dir }}/playbooks/cisco_9300_backup.yml"
     inventory_path: "{{ ansible_dir }}/inventory/hosts.ini"
@@ -98,6 +99,7 @@
         job: "/usr/bin/ansible-playbook -i {{ inventory_path }} {{ backup_playbook }} --vault-password-file {{ vault_pass_file }} >> {{ cron_log }} 2>&1"
         state: present
         user: root
+      when: enable_nightly_cron | bool
 
 # Inventory & Group Variables Reference:
 # group_vars/c9300.yml:

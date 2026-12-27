@@ -14,7 +14,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This repository delivers an automated network discovery and device baselining capability for enterprise campus and lab networks. It eliminates manual CLI inventory tracking and configuration drift by providing two Python-based discovery utilities and an Ansible-driven Cisco IOS baseline playbook. All components run without external binary dependencies and execute in under 3 minutes across target subnets. Operational validation is confirmed when all 19 unit tests in the test suite pass with zero errors.
+Bottom Line Up Front: This repository delivers an automated network discovery and device baselining capability for enterprise campus and lab networks. It eliminates manual CLI inventory tracking and configuration drift by providing two Python-based discovery utilities and an Ansible-driven Cisco IOS baseline playbook. The ip_scan.py utility avoids third-party scanners such as nmap/fping and uses the standard system ping binary, executing in under 3 minutes across target subnets. Operational validation is confirmed when all 19 unit tests in the test suite pass with zero errors.
 
 ---
 
@@ -33,7 +33,7 @@ This toolkit provides deterministic, repeatable discovery and hardening to maint
 ```
 automation/network/
 ├── scripts/
-│   ├── ip_scan.py              # Multithreaded ICMP ping sweeper (stdlib only)
+│   ├── ip_scan.py              # Multithreaded ICMP ping sweeper (uses system ping binary)
 │   └── collect_facts.py        # Cisco IOS show-version parser and CSV generator
 ├── ansible/
 │   ├── inventory.ini           # Staging inventory using RFC 5737 documentation IPs
@@ -72,9 +72,19 @@ python3 scripts/ip_scan.py 192.0.2.0/28 --workers 10 --timeout 1.0
 ```
 
 ### Step 4.3: Extract Hardware Facts to Inventory CSV
-Parse operational telemetry (model, serial, software version, uptime) and export to CSV:
+Parse operational telemetry (model, serial, software version, uptime) and export to CSV.
+
+Offline sample demonstration mode (no device connection required):
 ```bash
 python3 scripts/collect_facts.py --sample --output device_inventory.csv
+```
+
+Live Netmiko collection against a target device (credentials read strictly from environment variables; `collect_facts.py` requires `CISCO_PASSWORD` and uses `CISCO_ENABLE_PASSWORD` only if set):
+```bash
+read -rsp 'CISCO_PASSWORD: ' CISCO_PASSWORD && export CISCO_PASSWORD
+# Optional: set CISCO_ENABLE_PASSWORD only if enable mode is needed
+read -rsp 'CISCO_ENABLE_PASSWORD (optional): ' CISCO_ENABLE_PASSWORD && export CISCO_ENABLE_PASSWORD
+python3 scripts/collect_facts.py --host 192.0.2.1 --username admin --device-type cisco_ios --output device_inventory.csv
 ```
 *Verification:*
 ```bash
@@ -88,7 +98,7 @@ read -rsp 'CISCO_PASSWORD: ' CISCO_PASSWORD && export CISCO_PASSWORD   # hidden 
 read -rsp 'CISCO_ENABLE_PASSWORD: ' CISCO_ENABLE_PASSWORD && export CISCO_ENABLE_PASSWORD   # hidden input
 ansible-playbook -i ansible/inventory.ini ansible/baseline.yml --check
 ```
-The inventory reads the device login password from the CISCO_PASSWORD environment variable and the enable password from the CISCO_ENABLE_PASSWORD environment variable. Neither has a fallback password. If either variable is not set or is empty, the playbook stops with an error.
+The Ansible inventory requires both `CISCO_PASSWORD` and `CISCO_ENABLE_PASSWORD`. The inventory reads the device login password from the CISCO_PASSWORD environment variable and the enable password from the CISCO_ENABLE_PASSWORD environment variable. Neither has a fallback password. If either variable is not set or is empty, the playbook stops with an error.
 The enable become plugin needs the ansible.netcommon collection version 8.8.1 or later, which requirements.yml requires. Install collections with requirements.yml before running the playbook.
 *Expected Output:* When the lab devices are reachable, summary lines with `failed=0` across all targeted hosts.
 

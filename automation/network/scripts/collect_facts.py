@@ -15,6 +15,7 @@ try:
     from netmiko import ConnectHandler
     NETMIKO_AVAILABLE = True
 except ImportError:
+    ConnectHandler = None
     NETMIKO_AVAILABLE = False
 
 
@@ -66,7 +67,7 @@ def parse_show_version(raw_output: str) -> Dict[str, str]:
 
 def collect_device_facts(device_params: Dict[str, Any]) -> Dict[str, str]:
     """Connect to a device using Netmiko and collect 'show version' facts."""
-    if not NETMIKO_AVAILABLE:
+    if not NETMIKO_AVAILABLE or ConnectHandler is None:
         raise RuntimeError("netmiko package is required to connect to live network devices.")
 
     with ConnectHandler(**device_params) as connection:
@@ -105,9 +106,22 @@ def main() -> None:
         action="store_true",
         help="Generate sample CSV from lab demonstration data without live hardware.",
     )
+    parser.add_argument(
+        "--host",
+        help="Target device IP address or hostname for live collection",
+    )
+    parser.add_argument(
+        "--username",
+        help="SSH username for live collection",
+    )
+    parser.add_argument(
+        "--device-type",
+        default="cisco_ios",
+        help="Netmiko device type (default: cisco_ios)",
+    )
     args = parser.parse_args()
 
-    if args.sample or not NETMIKO_AVAILABLE:
+    if args.sample:
         print("[*] Running in demonstration mode (RFC 5737 documentation prefix 192.0.2.0/24)...")
         sample_output = """
 rtr01.lab uptime is 42 weeks, 3 days, 14 hours, 22 minutes
@@ -121,8 +135,31 @@ Processor board ID FJC0000A000
         print(f"[+] Fact collection exported to {args.output}")
         return
 
-    # Live connection template
-    print("[*] To connect to live inventory, supply credentials via environment or inventory.")
+    if args.host:
+        if not args.username:
+            print("[-] Error: --username is required when --host is specified.", file=sys.stderr)
+            sys.exit(1)
+        password = os.environ.get("CISCO_PASSWORD")
+        enable_password = os.environ.get("CISCO_ENABLE_PASSWORD")
+        if not password:
+            print("[-] Error: CISCO_PASSWORD environment variable is not set.", file=sys.stderr)
+            sys.exit(1)
+        device_params: Dict[str, Any] = {
+            "device_type": args.device_type,
+            "host": args.host,
+            "username": args.username,
+            "password": password,
+        }
+        if enable_password:
+            device_params["secret"] = enable_password
+
+        facts = collect_device_facts(device_params)
+        write_facts_csv([facts], args.output)
+        print(f"[+] Fact collection exported to {args.output}")
+        return
+
+    print("[-] Please specify either --sample or live connection parameters (--host, --username).", file=sys.stderr)
+    sys.exit(1)
 
 
 if __name__ == "__main__":

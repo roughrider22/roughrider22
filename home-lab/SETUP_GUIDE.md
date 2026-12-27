@@ -136,7 +136,7 @@ pip install \
 ```bash
 pytest --version
 ```
-**Expected Output:** `pytest 8.x.x` (or later) executed from `~/venvs/portfolio/bin/pytest`.
+**Expected Output:** `pytest 9.2.0` executed from `~/venvs/portfolio/bin/pytest`.
 
 *Note: Always check that your shell prompt shows `(portfolio)` before installing packages or executing test suites. If it does not, run `source ~/venvs/portfolio/bin/activate`.*
 
@@ -158,7 +158,7 @@ ansible --version
 ```
 **Expected Output:** Core version details matching `ansible [core 2.x.x]`.
 
-*Note: In lab environments without external switch access, Ansible playbooks can run in check mode (`--check`) against mock inventory without throwing transport errors.*
+*Note: Running playbooks in check mode (`--check`) performs a dry run, but network modules still attempt device transport to target hosts. In lab environments without reachable switches, use offline syntax verification (`ansible-playbook --syntax-check`) or local become checks (such as `ansible/offline_become_check.yml`) to validate playbooks without network connectivity.*
 
 ---
 
@@ -277,7 +277,7 @@ pytest tests/ -v
 cd ~/portfolio/automation/windows
 pwsh -NoProfile -Command "Invoke-Pester -Path tests/ -Output Detailed"
 ```
-*Pass Criteria: 8 passed.*
+*Test Coverage: 13 static Pester It blocks across 4 test files.*
 
 ### 9.3 IT operations
 ```bash
