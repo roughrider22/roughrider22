@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RFC-STD-401 | 3.1 | Approved Baseline | 2026-02-15 | Annual | IT Service Management Office | Internal Standard |
+| RFC-STD-401 | 3.1 | Reference Template (Sample) | 2026-02-15 | Annual | Portfolio Template (Example: IT Service Management Office) | Internal Standard |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 

@@ -1,5 +1,7 @@
 # Cisco Nexus 9K Edge Optical DOM & BGP Session Diagnostics
 
+> Note: Sanitized / illustrative reference artifact for portfolio demonstration.
+
 > All interface names, counters, and events in this document are invented sample data.
 
 ## Edge Architecture & Demarcation Topology

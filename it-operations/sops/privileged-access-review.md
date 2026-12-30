@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| SOP-IAM-201 | 3.3 | Approved | 2026-02-15 | Quarterly | Enterprise IAM & Compliance | Confidential - Internal |
+| SOP-IAM-201 | 3.3 | Reference Template (Sample) | 2026-02-15 | Quarterly | Portfolio Template (Example: Enterprise IAM & Compliance) | Confidential - Internal |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 

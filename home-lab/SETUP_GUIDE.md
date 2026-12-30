@@ -18,7 +18,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This Standard Operating Procedure (SOP) directs the end-to-end configuration of a local systems engineering testbed on Ubuntu Linux (22.04/24.04 LTS or WSL2). Following this procedure installs five foundational toolsets (Docker, Python 3 venv, Ansible Core, PowerShell 7, and Pester) and validates their runtime health. Execution time is approximately 15 minutes. Successful completion is verified when all checks in the integrated diagnostic script return `PASS`.
+Bottom Line Up Front: This Standard Operating Procedure (SOP) directs the end-to-end configuration of a local systems engineering testbed on Ubuntu Linux (22.04/24.04 LTS or WSL2). Following this procedure installs five foundational toolsets (Docker, Python 3 venv, Ansible Core, PowerShell 7, and Pester) and validates their runtime health. Typical execution time is roughly 15–30 minutes depending on network speed. Successful completion is verified when all checks in the integrated diagnostic script return `PASS`.
 
 ---
 
@@ -302,8 +302,8 @@ python3 scripts/validate_playbooks.py
 
 ## 11. Authoritative References & Doctrine
 1. **ITIL 4 Framework:** [Axelos ITIL 4 Documentation](https://www.axelos.com/)
-2. **NIST SP 800-53 Rev. 5 & SP 800-61 Rev. 2:** [NIST Computer Security Resource Center](https://csrc.nist.gov/)
-3. **PCI DSS v4.0:** [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
+2. **NIST SP 800-53 Rev. 5 & SP 800-61 Rev. 3:** [NIST Computer Security Resource Center](https://csrc.nist.gov/)
+3. **PCI DSS v4.0.1:** [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
 4. **ISO/IEC 27001:2022:** [International Organization for Standardization](https://www.iso.org/)
 5. **Docker Official Setup:** [Docker Engine on Ubuntu Documentation](https://docs.docker.com/engine/install/ubuntu/)
 6. **Python Virtual Environments (PEP 405):** [Python Documentation](https://docs.python.org/3/tutorial/venv.html)

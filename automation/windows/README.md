@@ -14,7 +14,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This toolkit automates core Windows Server and Active Directory administrative workflows, eliminating manual GUI operations (RSAT, Hyper-V Manager) that introduce identity drift and server misconfigurations. It provides four production-grade PowerShell modules for batch user provisioning, stale account lifecycle remediation, server role baseline enforcement, and Generation 2 Hyper-V virtual machine deployment. All modules support `-WhatIf` / `-Confirm` safety switches and execute without third-party dependencies. Test coverage includes 13 static Pester unit test blocks across all four test files.
+Bottom Line Up Front: This toolkit automates core Windows Server and Active Directory administrative workflows, eliminating manual GUI operations (RSAT, Hyper-V Manager) that introduce identity drift and server misconfigurations. It provides four lab-tested PowerShell automation scripts for batch user provisioning, stale account lifecycle remediation, server role baseline enforcement, and Generation 2 Hyper-V virtual machine deployment. All scripts support `-WhatIf` / `-Confirm` safety switches and execute without third-party dependencies. Test coverage includes 13 static Pester unit test blocks across all four test files.
 
 ---
 
@@ -24,7 +24,7 @@ Manual enterprise Windows administration creates three critical security and ope
 2. **Privilege Creep & Inactive Account Exposure:** Decommissioned contractor or employee accounts that remain active and unmonitored become primary footholds for lateral movement and credential abuse.
 3. **Configuration Drift Across Member Servers:** Manually provisioned servers frequently lack organizational auditing agents, remote administration tooling (RSAT), or encryption baselines (BitLocker).
 
-This toolkit provides reproducible, idempotent PowerShell scripting enforcing controls aligned with **NIST SP 800-53 Rev. 5 (IA-4 Identifier Management, CM-2 Baseline Configuration)** and **CIS Microsoft Windows Server Benchmarks**.
+This toolkit provides reproducible, idempotent PowerShell scripting supporting repeatable lab practices aligned with **NIST SP 800-53 Rev. 5 (IA-4 Identifier Management, CM-2 Baseline Configuration)**.
 
 ---
 
@@ -109,7 +109,7 @@ Execute the Pester test suite to validate command binding, error handling, param
 ```powershell
 pwsh -NoProfile -Command "Invoke-Pester -Path tests/ -Output Detailed"
 ```
-**Test Coverage:** 13 static Pester It blocks across all 4 test files.
+**Test Coverage:** 13 static Pester It blocks across all 4 test files (run locally with PowerShell 7; not executed in GitHub Actions CI).
 
 ---
 
@@ -132,6 +132,6 @@ pwsh -NoProfile -Command "Invoke-Pester -Path tests/ -Output Detailed"
 
 ## 7. Authoritative References & Standards
 1. **NIST SP 800-53 Rev. 5:** [Security and Privacy Controls for Information Systems (IA-4, CM-2)](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
-2. **CIS Microsoft Windows Server Benchmarks:** [Center for Internet Security](https://www.cisecurity.org/benchmark/microsoft_windows_server)
+2. **CIS Microsoft Windows Server Benchmarks (General Reading):** [Center for Internet Security](https://www.cisecurity.org/benchmark/microsoft_windows_server)
 3. **Microsoft Active Directory Administration Guide:** [Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/introduction-to-active-directory-domain-services)
 4. **Pester Automated Testing Framework:** [Pester Documentation](https://pester.dev/docs/quick-start)

@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| TTX-SECOPS-601 | 2.0 | Approved Scenario | 2026-03-01 | Annual | Cyber Risk & Resilience Steering Committee | Restricted - Exercise Materials |
+| TTX-SECOPS-601 | 2.0 | Reference Template (Sample) | 2026-03-01 | Annual | Portfolio Template (Example: Cyber Risk & Resilience Steering Committee) | Restricted - Exercise Materials |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 

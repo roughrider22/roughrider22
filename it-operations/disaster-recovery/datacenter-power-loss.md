@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| DR-OPS-501 | 2.5 | Approved | 2026-02-22 | Annual | Facilities & Datacenter Infrastructure | Restricted - Operational Critical |
+| DR-OPS-501 | 2.5 | Reference Template (Sample) | 2026-02-22 | Annual | Portfolio Template (Example: Facilities & Datacenter Infrastructure) | Restricted - Operational Critical |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 

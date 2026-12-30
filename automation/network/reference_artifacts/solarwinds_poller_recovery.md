@@ -1,5 +1,7 @@
 # SolarWinds Orion Poller Desynchronization Recovery & Diagnostic Guide
 
+> Note: Sanitized / illustrative reference artifact for portfolio demonstration.
+
 ## Overview & Incident Context
 In multi-poller SolarWinds Orion environments, switches and routers can enter an inconsistent monitoring state following IOS/IOS-XE firmware upgrades or SNMP engine re-evaluations.
 
