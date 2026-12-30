@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RB-SEC-402 | 3.3 | Approved | 2026-02-22 | Semi-Annual | Security Operations Center (SOC) | Restricted - Security Critical |
+| RB-SEC-402 | 3.3 | Reference Template (Sample) | 2026-02-22 | Semi-Annual | Portfolio Template (Example: Security Operations Center (SOC)) | Restricted - Security Critical |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 
@@ -14,7 +16,7 @@ Think of ransomware containment like pulling the fire alarm and closing fire doo
 In IT, ransomware is malicious software that encrypts files and demands payment for the decryption key. Containment means instantly cutting off the infected computers from the rest of the network so the malware cannot spread to file servers, databases, or coworkers' laptops.
 
 ### Why Does Immediate Containment Matter?
-Ransomware spreads automatically in minutes using network shares and stolen credentials (CompTIA Security+, CompTIA CySA+, NIST SP 800-61 Rev. 2). Every minute spent hesitating allows hundreds of gigabytes of business data to be encrypted. Fast containment saves company operations and protects patient or customer data.
+Ransomware spreads automatically in minutes using network shares and stolen credentials (CompTIA Security+, CompTIA CySA+, NIST SP 800-61 Rev. 3). Every minute spent hesitating allows hundreds of gigabytes of business data to be encrypted. Fast containment saves company operations and protects patient or customer data.
 
 ### Critical Rule: Do NOT Power Off Infected Computers
 **Do not pull the power plug or turn off the computer immediately!**
@@ -184,7 +186,7 @@ ping -c 3 10.10.40.15
 - **CompTIA Security+**: Domain 4.0 (Security Operations - Incident Response & Containment).
 - **CompTIA CySA+**: Domain 3.0 (Incident Response and Recovery Procedures).
 - **CompTIA Network+**: Network Segmentation and Switch Port Isolation.
-- **NIST SP 800-61 Rev. 2**: Computer Security Incident Handling Guide (Containment, Eradication, & Recovery).
+- **NIST SP 800-61 Rev. 3**: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (Containment, Eradication, & Recovery).
 - **CISA**: StopRansomware Blueprint and Incident Response Guide.
 - [Active Directory Domain Controller Recovery Runbook](active-directory-restore.md)
 - [Emergency Change RFC Template](../change-management/emergency-change-rfc.md)

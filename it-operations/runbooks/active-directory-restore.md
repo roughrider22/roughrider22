@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RB-DIR-305 | 3.2 | Approved | 2026-02-20 | Annual | Directory Services & Enterprise IAM | Restricted - Infrastructure Critical |
+| RB-DIR-305 | 3.2 | Reference Template (Sample) | 2026-02-20 | Annual | Portfolio Template (Example: Directory Services & Enterprise IAM) | Restricted - Infrastructure Critical |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 

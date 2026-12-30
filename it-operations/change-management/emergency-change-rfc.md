@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RFC-EMERG-402 | 3.3 | Approved | 2026-02-20 | Annual | Emergency Change Advisory Board (ECAB) | Internal Operational |
+| RFC-EMERG-402 | 3.3 | Reference Template (Sample) | 2026-02-20 | Annual | Portfolio Template (Example: Emergency Change Advisory Board (ECAB)) | Internal Operational |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 
@@ -155,7 +157,7 @@ ssh netadmin@edge-rt01.corp.internal "show ip access-list EDGE-INBOUND-FILTER"
 
 ## Testing Evidence & Verification Checklist
 
-Confirm system health before releasing the incident bridge (Reference: NIST SP 800-61 Rev. 2: Computer Security Incident Handling Guide).
+Confirm system health before releasing the incident bridge (Reference: NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management).
 
 ### Verification Commands
 ```bash
@@ -200,5 +202,5 @@ Emergency changes fix problems under stress. Therefore, an enterprise requires a
 - ITIL 4 Specialist: Create, Deliver and Support (CDS) - Emergency Change Practice
 - CompTIA Security+ SY0-701: Security Incident Management & Emergency Operations
 - CompTIA Network+ N10-008: Network Security & Firewall Access Control Lists
-- NIST SP 800-61 Rev. 2: Computer Security Incident Handling Guide
+- NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
 - NIST SP 800-128: Guide for Security-Focused Configuration Management

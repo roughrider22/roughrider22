@@ -2,7 +2,9 @@
 
 | Document ID | Version | Status | Effective Date | Review Frequency | Owner | Classification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RB-NET-204 | 3.3 | Approved | 2026-02-24 | Semi-Annual | Enterprise Network Engineering | Confidential - Internal |
+| RB-NET-204 | 3.3 | Reference Template (Sample) | 2026-02-24 | Semi-Annual | Portfolio Template (Example: Enterprise Network Engineering) | Confidential - Internal |
+
+> Note: Portfolio reference template. Document IDs, effective dates, and ticket numbers (`INC-*`, `CAP-2026-*`, `11/28/2026`) are illustrative examples.
 
 ---
 
@@ -82,7 +84,7 @@ Drain mode allows currently connected users to finish their work, but tells all 
 # Connect to Primary Gateway
 ssh admin@vpn-gw-pri.corp.internal
 
-# Place GlobalProtect / AnyConnect gateway into maintenance drain mode
+# Place GlobalProtect / Cisco Secure Client (formerly AnyConnect) gateway into maintenance drain mode
 configure
 set network global-protect gateway GP-Gateway-Pri drain-state enable
 commit
@@ -110,7 +112,7 @@ curl -s -X PATCH "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/load_bal
 After giving users an 8-minute grace period to transition, disconnect any remaining sessions on Gateway A so they reconnect through Gateway B:
 
 ```bash
-# Log off any lingering sessions on Primary Gateway
+# Log off any lingering Cisco Secure Client (formerly AnyConnect) sessions on Primary Gateway
 ssh admin@vpn-gw-pri.corp.internal "vpn-sessiondb logoff anyconnect"
 ```
 

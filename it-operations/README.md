@@ -4,7 +4,7 @@
 [![Standard: ITIL 4](https://img.shields.io/badge/Standard-ITIL%204-green.svg)](https://www.axelos.com/)
 [![Security: NIST SP 800--53](https://img.shields.io/badge/Security-NIST%20800--53-red.svg)](https://csrc.nist.gov/)
 
-Production-grade IT Service Management (ITSM), Disaster Recovery (DR), and Security Operations (SecOps) playbooks, standard operating procedures (SOPs), and change templates for enterprise infrastructure.
+Portfolio reference templates for IT Service Management (ITSM), Disaster Recovery (DR), and Security Operations (SecOps) playbooks, standard operating procedures (SOPs), and change templates for enterprise infrastructure.
 
 ---
 
@@ -78,8 +78,8 @@ it-operations/
 | Domain | Document | Summary | Key Standards |
 | :--- | :--- | :--- | :--- |
 | **SOP** | [User Offboarding](sops/user-offboarding.md) | Deprovision identities, delegate mailboxes, reclaim M365/SaaS licenses, and revoke device access. | NIST AC-2, SOC 2 CC6.2 |
-| **SOP** | [Quarterly Privileged Access Review](sops/privileged-access-review.md) | Enumerate Tier 0-2 administrative accounts, certify active justifications, and auto-revoke orphaned rights. | SOX 404, PCI DSS 7.2 |
-| **Runbook** | [Ransomware Incident Containment](runbooks/ransomware-containment.md) | Execute host/network isolation, volatile forensic triage, out-of-band communication, and KRBTGT reset. | NIST SP 800-61, CISA |
+| **SOP** | [Quarterly Privileged Access Review](sops/privileged-access-review.md) | Enumerate Tier 0-2 administrative accounts, certify active justifications, and auto-revoke orphaned rights. | SOX 404, PCI DSS v4.0.1 Req. 7.2 |
+| **Runbook** | [Ransomware Incident Containment](runbooks/ransomware-containment.md) | Execute host/network isolation, volatile forensic triage, out-of-band communication, and KRBTGT reset. | NIST SP 800-61 Rev. 3, CISA |
 | **Runbook** | [VPN Gateway Failover](runbooks/vpn-gateway-failover.md) | Shift BGP metrics, update GSLB DNS records, drain sessions, and test client MFA re-authentication. | High Availability, BGP |
 | **Runbook** | [Active Directory Forest Restore](runbooks/active-directory-restore.md) | Execute DSRM boot, non-authoritative wbadmin restores, and authoritative ntdsutil object recoveries. | MS-ADTS, Kerberos |
 | **Change** | [Standard Change Template](change-management/standard-change-template.md) | Pre-approved low-risk change template with quantitative risk matrix, backout scripts, and test logs. | ITIL 4 Change Enablement |
@@ -91,7 +91,7 @@ it-operations/
 
 ## Automated Validation Suite
 
-This repository includes an automated validation suite (`scripts/validate_playbooks.py`) designed for pre-commit checks and continuous integration (CI) pipelines.
+This repository includes an automated validation suite (`scripts/validate_playbooks.py`) designed for local pre-commit checks (not wired into GitHub Actions CI).
 
 ### Validation Criteria
 1. **Required Heading Sections**: Verifies that every playbook contains mandatory technical sections (`Overview & Scope`, `Roles`, `Procedure` or `Execution`, `Verification` or `Testing`, `References`).
@@ -113,10 +113,10 @@ Expected exit code on success: `0`.
 
 ## Usage & Operational Governance
 
-### 1. Document Lifecycle
-- **Authoring**: All changes and new playbooks must be submitted via pull request against `main`.
-- **Review**: Pull requests require approval from the ITSM Governance Lead and Security Lead.
-- **Verification**: The automated test script must pass cleanly prior to merge.
+### 1. Document Lifecycle (Intended Operational Governance Model — Reference Template)
+- **Authoring**: Changes and new playbooks are proposed via pull request against `main`.
+- **Review**: In an enterprise deployment, pull requests require ITSM Governance Lead and Security Lead approval (no GitHub branch protection is enforced on this portfolio repo).
+- **Verification**: Run `python3 scripts/validate_playbooks.py` locally before committing (not wired as a required GitHub Actions merge gate).
 
 ### 2. Incident Execution Protocol
 - Engineers executing emergency runbooks must log ticket identifiers and timestamped terminal outputs in the active incident record.

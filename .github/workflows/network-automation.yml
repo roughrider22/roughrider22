@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   pull_request:
 
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: automation/network
@@ -49,3 +52,9 @@ jobs:
         run: yamllint .
       - name: ansible-lint
         run: ANSIBLE_COLLECTIONS_PATH=./collections ansible-lint ansible/
+      - name: bash-syntax-and-shellcheck
+        run: |
+          bash -n reference_artifacts/asa_ip_discovery.sh
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -S warning reference_artifacts/asa_ip_discovery.sh
+          fi

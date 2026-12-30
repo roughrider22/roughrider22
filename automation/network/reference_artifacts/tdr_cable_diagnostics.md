@@ -1,5 +1,7 @@
 # Cisco Catalyst Switch TDR Cable Diagnostics & Physical Layer Troubleshooting
 
+> Note: Sanitized / illustrative reference artifact for portfolio demonstration.
+
 ## Overview & Sample Scenario
 > All logs, counters, addresses, and TDR readings in this document are invented sample data.
 

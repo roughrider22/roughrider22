@@ -16,9 +16,9 @@ One of our test users couldn’t sign in. The first question was whether the req
 
 *Microsoft authentication error AADSTS700016 observed during testing.*
 
-![Original Cisco AnyConnect HTTP 404 error, redacted](evidence/vpn-anyconnect-http404-redacted.png)
+![Original Cisco AnyConnect (now Cisco Secure Client) HTTP 404 error, redacted](evidence/vpn-anyconnect-http404-redacted.png)
 
-*HTTP 404 error observed in the Cisco AnyConnect login window.*
+*HTTP 404 error observed in the Cisco AnyConnect (now Cisco Secure Client) login window.*
 
 We reviewed the firewall and Azure logs. The firewall had trouble parsing the configured URLs. An engineer on the identity team removed the trailing slash from the URLs. On the next attempt, the connection reached the point where Azure could authenticate the user.
 
