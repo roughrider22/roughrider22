@@ -10,13 +10,7 @@
 
 ## Overview & Scope
 
-### What Is VPN Gateway Failover?
-Think of a VPN gateway failover like an airplane with two engines, or a bridge with two lanes. If road crews need to repave the primary lane on a toll bridge, they put up cones and smoothly guide cars into the open second lane. Traffic never stops, and drivers still reach their destination safely.
-
-In an enterprise, remote workers use a Virtual Private Network (VPN) to access internal servers and files from home. The **VPN Gateway** is the front door. We maintain two gateways: Primary (Gateway A) and Standby (Gateway B). If Gateway A needs maintenance or experiences hardware trouble, this runbook steers all remote employees over to Gateway B without disconnecting their active work.
-
-### Why Does This Matter?
-In modern companies, thousands of employees work remotely (CompTIA Network+, CompTIA Security+, Cisco CCNA). If the VPN drops unexpectedly, payroll stops, customer support goes offline, and business halts. A planned, controlled failover keeps connections stable, predictable, and secure.
+Use this runbook to transfer remote access VPN traffic from the primary gateway (A) to standby gateway (B) during maintenance or service degradation. Validate gateway readiness, drain sessions and verify remote connectivity.
 
 ### Scope & Triggers
 Execute this failover when:
@@ -60,7 +54,7 @@ flowchart TD
 
 ### Step 1: Pre-Flight Health Check on Secondary Gateway (T-10 Minutes)
 
-Before sending traffic to Gateway B, verify it is healthy, synchronized, and ready (CompTIA Network+):
+Verify Gateway B health and synchronization before redirecting traffic:
 
 ```bash
 # Connect to Secondary Gateway via SSH and verify license and interface status
@@ -78,7 +72,7 @@ test authentication authentication-profile SAML-Auth-Profile username testuser p
 
 ### Step 2: Place Primary Gateway in "Drain Mode" (T+0 Minutes)
 
-Drain mode allows currently connected users to finish their work, but tells all new user logins to go to Gateway B:
+Use drain mode to retain existing sessions on Gateway A and direct new logins to Gateway B:
 
 ```bash
 # Connect to Primary Gateway
@@ -120,7 +114,7 @@ ssh admin@vpn-gw-pri.corp.internal "vpn-sessiondb logoff anyconnect"
 
 ## Verification & Post-Failover Testing
 
-Run this simple verification script from a test machine outside the network (CompTIA Network+, CompTIA Security+):
+Run the verification script from an external test machine:
 
 ```bash
 #!/usr/bin/env bash

@@ -10,23 +10,13 @@
 
 ## Overview & Scope
 
-### What Is an Emergency Change?
-An emergency change is an immediate fix applied to production systems to restore a broken critical service or block an active cyberattack (Reference: ITIL 4 Specialist: Create, Deliver and Support).
-
-Think of an emergency change like a burst water pipe in your house:
-- Water is flooding the kitchen right now.
-- You do not schedule a family committee meeting for next Tuesday to discuss fixing it.
-- You turn off the main water valve immediately.
-- Once the flood stops, you inspect the cause, fix the pipe permanently, and document what happened.
-
-### Why Does This Matter?
-When an enterprise service goes down, every minute costs money, disrupts customer business, or leaves data exposed (Reference: CompTIA Security+ SY0-701: Incident Response). Normal change management processes take days to review and approve tickets. Emergency change bypasses normal waiting periods so engineers can fix the fire immediately—while still maintaining accountability.
+Use the emergency change procedure to restore a critical service or contain an active security incident when the normal change process cannot meet the required response time. Record approval, implementation, rollback and review in the change ticket.
 
 ---
 
 ## Emergency Change Qualification Criteria
 
-Emergency changes skip normal scheduling, so people might try to misuse them. To prevent misuse, strict rules decide what qualifies as an emergency change (Reference: ITIL 4 / CompTIA CySA+ CS0-003).
+Apply the following qualification criteria before bypassing the normal change schedule.
 
 ### What Qualifies as an Emergency Change?
 A change qualifies as an emergency **only** if it meets one of these conditions:
@@ -43,7 +33,7 @@ Poor planning or missed deadlines do **not** qualify as an emergency change.
 
 ## Roles & ECAB Authority (Who Approves?)
 
-You cannot push an emergency change alone without telling anyone. To keep systems safe, three specific leaders form the Emergency Change Advisory Board (ECAB) and must approve the action (Reference: ITIL 4 - Change Enablement Practice):
+Obtain approval from all three Emergency Change Advisory Board (ECAB) roles before implementation:
 
 | Role | Who Holds This Role | What They Do |
 | :--- | :--- | :--- |
@@ -51,7 +41,7 @@ You cannot push an emergency change alone without telling anyone. To keep system
 | **Technical Approver** | Senior Engineer / Lead Architect | Checks the fix to ensure it will not cause bigger system outages. |
 | **Change Authority** | Change Manager or CISO Delegate (Reference: CompTIA Security+) | Grants formal permission to bypass normal CAB scheduling. |
 
-*Quorum Rule: You must have approval from all three roles before running commands in production.*
+*Quorum: All three roles must approve before production execution.*
 
 ---
 
@@ -78,8 +68,8 @@ flowchart TD
 
 When an outage happens, speed is critical:
 
-1. **Join the Emergency Call**: Jump onto the active incident bridge (Slack, Microsoft Teams, or bridge phone call).
-2. **Explain the Fix in Plain Words**: State what broke, what command or rule you will run, and how you will roll back if it fails.
+1. **Join the incident bridge**: Join the active incident bridge (Slack, Microsoft Teams, or bridge phone call).
+2. **Describe the change**: Identify the failure, proposed implementation and rollback procedure.
 3. **Record Verbal Approval**: When all 3 ECAB approvers say "Approved", write their names and timestamps directly in the ticket:
    > *"Emergency approval given by [Incident Commander], [Lead Engineer], and [Change Manager] at 14:15 UTC under incident INC-88901."*
 4. **Retroactive Sign-Off**: Approvers click digital approval buttons in the ticketing system within 4 hours after the emergency is resolved.
@@ -92,7 +82,7 @@ When an outage happens, speed is critical:
 In this scenario, attackers are hitting port 7001 on your public edge router to exploit a zero-day web vulnerability. You must block port 7001 immediately (Reference: CompTIA Network+ N10-008 / CompTIA Security+ SY0-701).
 
 #### Step 1: Backup Current Working Configuration
-Always save the current router configuration before modifying rules so you can undo changes quickly.
+Save the current router configuration before modifying rules.
 
 **Action:**
 ```bash
@@ -182,10 +172,10 @@ curl -I https://api.corp.internal/healthz
 
 ## Post-Implementation Review (PIR)
 
-Emergency changes fix problems under stress. Therefore, an enterprise requires a mandatory review within **48 hours** to learn from the event and prevent repeats (Reference: ITIL 4 / CompTIA CySA+):
+Conduct a post-implementation review within **48 hours**:
 
 1. **Hold a 30-Minute Team Review**: The implementer, ECAB approvers, and Incident Commander meet.
-2. **Answer Three Simple Questions**:
+2. **Review the change**:
    - What root cause forced us into an emergency?
    - Did the emergency fix work cleanly without creating new issues?
    - What permanent fix will prevent this emergency from ever happening again?

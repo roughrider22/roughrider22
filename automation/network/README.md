@@ -14,17 +14,13 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This repository delivers an automated network discovery and device baselining capability for enterprise campus and lab networks. It reduces manual CLI inventory tracking and configuration drift by providing two Python-based discovery utilities and an Ansible-driven Cisco IOS baseline playbook. The ip_scan.py utility avoids third-party scanners such as nmap/fping and uses the standard system ping binary; runtime scales with prefix size, `--workers`, and `--timeout`. Operational validation is confirmed when all 24 unit tests in the offline mocked test suite pass with zero errors.
+Python utilities perform subnet discovery and Cisco IOS hardware inventory. Ansible applies baseline settings in the lab. Runtime depends on prefix size, worker count and timeout. The offline mocked test suite has 24 tests.
 
 ---
 
 ## 2. Operational Context & Problem Statement
-Enterprise and tactical network enclaves face operational risk from three primary failure modes:
-1. **Unregistered and Rogue Endpoints:** Unmanaged hosts attaching to access VLANs remain invisible without active subnet auditing.
-2. **Configuration Drift:** Manual device configuration leads to inconsistent NTP sources, missing syslog destinations, missing SSH/VTY timeout safeguards, and lingering default credentials across switch stacks.
-3. **Stale Asset Inventories:** Static spreadsheets drift within 48 hours of maintenance cycles, blinding network engineers to hardware serials and vulnerable firmware versions.
 
-This toolkit provides deterministic, repeatable discovery and hardening to support repeatable lab practices aligned with NIST SP 800-53 Rev. 5 controls (CM-2 Baseline Configuration, CM-8 Information System Component Inventory, and AU-12 Audit Record Generation).
+The tools address unregistered endpoints, configuration drift and stale asset inventories. They support lab practices aligned with NIST SP 800-53 Rev. 5 controls CM-2, CM-8 and AU-12.
 
 ---
 

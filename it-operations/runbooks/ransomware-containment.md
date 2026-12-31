@@ -10,17 +10,7 @@
 
 ## Overview & Scope
 
-### What Is Ransomware Containment?
-Think of ransomware containment like pulling the fire alarm and closing fire doors in a large office building. If a fire starts in a breakroom, you immediately close the fireproof doors to stop smoke and flames from spreading to the rest of the floor.
-
-In IT, ransomware is malicious software that encrypts files and demands payment for the decryption key. Containment means instantly cutting off the infected computers from the rest of the network so the malware cannot spread to file servers, databases, or coworkers' laptops.
-
-### Why Does Immediate Containment Matter?
-Ransomware spreads automatically in minutes using network shares and stolen credentials (CompTIA Security+, CompTIA CySA+, NIST SP 800-61 Rev. 3). Every minute spent hesitating allows hundreds of gigabytes of business data to be encrypted. Fast containment saves company operations and protects patient or customer data.
-
-### Critical Rule: Do NOT Power Off Infected Computers
-**Do not pull the power plug or turn off the computer immediately!**
-When you power off a computer, its RAM (short-term memory) is completely erased. RAM holds critical evidence: active encryption keys, running attacker commands, and IP addresses. Instead, **disconnect the network cable or isolate via software**, keep the computer running on AC power, and call the security team.
+Isolate affected endpoints to limit ransomware propagation, preserve evidence and protect services. Do not power off affected systems during initial containment. Disconnect the network or use approved endpoint isolation, keep systems powered on to preserve volatile evidence and contact the security team.
 
 ---
 
@@ -64,7 +54,7 @@ Assume that the attacker can read company email, Teams, Slack and phone calls. M
 
 ### Step 1: Immediate Network Isolation (T+0 to T+5 Minutes)
 
-Cut off the machine from the network immediately so malware cannot spread (CompTIA Security+, CompTIA Network+).
+Isolate the affected machine from the network to restrict malware propagation.
 
 #### Method A: Remote Isolation via EDR Console (Recommended)
 If you use CrowdStrike, Microsoft Defender for Endpoint, or SentinelOne:
@@ -87,7 +77,7 @@ switch01(config-if)# end
 switch01# write memory
 ```
 
-*For desktop users: Instruct the employee to immediately unplug the blue Ethernet cable and toggle Wi-Fi OFF.*
+*For desktop users: Disconnect Ethernet and disable Wi-Fi immediately.*
 
 ---
 

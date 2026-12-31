@@ -14,17 +14,13 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This toolkit automates core Windows Server and Active Directory administrative workflows, eliminating manual GUI operations (RSAT, Hyper-V Manager) that introduce identity drift and server misconfigurations. It provides four lab-tested PowerShell automation scripts for batch user provisioning, stale account lifecycle remediation, server role baseline enforcement, and Generation 2 Hyper-V virtual machine deployment. All scripts support `-WhatIf` / `-Confirm` safety switches and execute without third-party dependencies. Test coverage includes 13 static Pester unit test blocks across all four test files.
+Bottom Line Up Front: Four PowerShell scripts support batch Active Directory provisioning, stale account remediation, server role configuration and Generation 2 Hyper-V virtual machine deployment. The scripts support `-WhatIf` and `-Confirm`. The local Pester suite contains 13 test blocks across four files.
 
 ---
 
 ## 2. Operational Context & Problem Statement
-Manual enterprise Windows administration creates three critical security and operational hazards:
-1. **Human Error in Identity Lifecycle:** Manual data entry during onboarding causes syntax mismatches in user principal names (UPN), omitted security group memberships, and orphaned accounts.
-2. **Privilege Creep & Inactive Account Exposure:** Decommissioned contractor or employee accounts that remain active and unmonitored become primary footholds for lateral movement and credential abuse.
-3. **Configuration Drift Across Member Servers:** Manually provisioned servers frequently lack organizational auditing agents, remote administration tooling (RSAT), or encryption baselines (BitLocker).
 
-This toolkit provides reproducible, idempotent PowerShell scripting supporting repeatable lab practices aligned with **NIST SP 800-53 Rev. 5 (IA-4 Identifier Management, CM-2 Baseline Configuration)**.
+The scripts reduce manual account provisioning errors, inactive account exposure and server configuration drift. They support repeatable lab practices aligned with NIST SP 800-53 Rev. 5 controls IA-4 and CM-2.
 
 ---
 

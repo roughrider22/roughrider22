@@ -10,25 +10,13 @@
 
 ## Overview & Scope
 
-### What Is a Standard Change?
-A standard change is a pre-approved, low-risk, and routine update to an IT system (Reference: ITIL 4 Foundation - Change Enablement).
-
-Think of a standard change like an oil change on a car:
-- You perform it regularly.
-- You follow exact, proven steps.
-- You know the risks are very low.
-- You do not need to call a management committee meeting before every single oil change.
-
-Because the steps are already tested and proven, you can schedule and execute this change without waiting for Change Advisory Board (CAB) approval (Reference: CompTIA Security+ SY0-701: Operational Security).
-
-### Why Does This Matter?
-In an enterprise, IT teams handle hundreds of minor updates every month. If every routine task needed a formal committee meeting, work would stop, systems would fall behind on patches, and engineers would spend all day in meetings instead of maintaining systems. Standard changes keep the company moving fast while keeping systems safe.
+A standard change is a pre-approved, low-risk, repeatable update with tested implementation and rollback steps. Use this template to schedule and execute qualifying changes without separate CAB approval.
 
 ---
 
 ## Change Classification & Qualification Checklist
 
-Not every task qualifies as a standard change. To qualify, a change must pass all four checks below. If any check fails, submit the request as a **Normal Change** for formal review (Reference: ITIL 4 Practice Guide: Change Enablement).
+A standard change must pass all four checks. If any check fails, submit a **Normal Change** for formal review.
 
 | Qualification Check | Standard Change Requirement | Real-World Example |
 | :--- | :--- | :--- |
@@ -149,7 +137,7 @@ Shutdown scheduled for Tue 2026-02-15 21:15:00 UTC, use 'shutdown -c' to cancel.
 ## Backout Plan & Rollback Criteria
 
 ### When Do You Roll Back?
-Never guess or hope a broken system fixes itself. Trigger a rollback immediately if:
+Start rollback immediately if:
 1. The server does not come back online within 180 seconds after reboot.
 2. The local health endpoint returns an error (HTTP 500 or timeout).
 3. CPU or memory stays above 90% for more than 3 minutes.
@@ -173,7 +161,7 @@ uname -r
 
 ## Testing Evidence & Verification Checklist
 
-Before you mark the change ticket complete, you must prove the system works. Collect command outputs and paste them into your change ticket (Reference: CompTIA Security+ / ISO/IEC 20000-1).
+Verify service operation and attach command outputs before closing the change ticket.
 
 ### Verification Commands
 ```bash
@@ -197,7 +185,7 @@ uptime
 
 ## Post-Implementation Review (PIR)
 
-Standard changes keep post-work reporting simple (Reference: ITIL 4 Foundation):
+Close the change ticket as follows:
 - **If Successful**: Add verification command outputs to the ticket, update status to `Closed - Successful`, and notify the team.
 - **If Rollback Was Required**: Change ticket status to `Closed - Backout Executed`. Notify the Change Manager within 24 hours to review why the patch failed in production.
 

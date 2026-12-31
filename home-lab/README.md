@@ -2,7 +2,7 @@
 
 [← Portfolio](../README.md)
 
-I use my Home Lab to test network segmentation, virtualization and infrastructure automation.
+The home lab provides an isolated environment for network segmentation, virtualization and infrastructure automation testing.
 
 ![Example of an isolated lab behind a virtual firewall](../assets/profile/lab.svg)
 

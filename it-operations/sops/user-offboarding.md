@@ -10,13 +10,7 @@
 
 ## Overview & Scope
 
-### What Is User Offboarding?
-Think of user offboarding like checking out of a hotel or moving out of a rented apartment. When you check out, you turn in your room keys, settle your bill, and the front desk deactivates your keycard so it cannot open the door anymore.
-
-In an enterprise, when an employee leaves the company (resignation, retirement, or termination), IT must revoke all their digital and physical keys. This means disabling their computer accounts, canceling email access, revoking VPN permissions, and collecting their company-owned laptop and security badge.
-
-### Why Does This Matter?
-Prompt offboarding prevents **unauthorized access and data theft** (CompTIA Security+, CompTIA A+, ISO/IEC 27001, NIST SP 800-53 AC-2). If an ex-employee still has an active password weeks after leaving, they could log in from home, download confidential customer files, or accidentally trigger service disruptions. Timely offboarding protects company data and keeps software licensing costs accurate by reclaiming unused subscriptions.
+Revoke access, recover equipment and reclaim licenses when personnel depart. Timely offboarding reduces unauthorized access, protects data and controls subscription costs.
 
 ### Scope & SLAs
 This SOP covers all departing full-time employees, contractors, and temporary interns.
@@ -76,7 +70,7 @@ Set-Mailbox -Identity "$Username@company.com" -LitigationHoldEnabled $true
 
 ### Step 1: Lock Account and Kill Active Sessions (T+0 Minutes)
 
-The first priority is cutting off active access so no new connections can be made (CompTIA Security+, CompTIA Network+).
+Disable active access to prevent new connections.
 
 Open administrative PowerShell:
 
@@ -101,7 +95,7 @@ Write-Host "Active Directory account locked and disabled: $Username" -Foreground
 
 ### Step 2: Revoke Cloud Tokens and Sessions (T+5 Minutes)
 
-Terminating active cloud sessions prevents the user from continuing to browse internal apps on already-open browser tabs (CompTIA Security+).
+Revoke active cloud sessions to prevent continued access to internal applications.
 
 ```powershell
 # Connect to Microsoft Graph and revoke all active OAuth refresh tokens
@@ -139,7 +133,7 @@ Write-Host "Mailbox converted to shared and delegated to manager." -ForegroundCo
 
 ### Step 4: Reclaim Software Licenses (T+30 Minutes)
 
-Reclaim expensive licenses so they can be assigned to new hires without extra cost (ITIL 4 Foundation).
+Reclaim unused licenses for reassignment.
 
 - Remove Microsoft 365 E5 / Business Premium license from the account.
 - Deactivate third-party SaaS accounts: Salesforce, Zoom, Slack, Jira, GitHub, and Adobe Creative Cloud.

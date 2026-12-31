@@ -4,13 +4,13 @@
 [![Standard: ITIL 4](https://img.shields.io/badge/Standard-ITIL%204-green.svg)](https://www.axelos.com/)
 [![Security: NIST SP 800--53](https://img.shields.io/badge/Security-NIST%20800--53-red.svg)](https://csrc.nist.gov/)
 
-Portfolio reference templates for IT Service Management (ITSM), Disaster Recovery (DR), and Security Operations (SecOps) playbooks, standard operating procedures (SOPs), and change templates for enterprise infrastructure.
+Reference playbooks, SOPs and change templates for IT service management, disaster recovery and security operations.
 
 ---
 
 ## Repository Architecture
 
-This repository organizes operational documentation into five specialized operational domains:
+The documents are organized by operational function:
 
 <pre><small>
 it-operations/
@@ -91,7 +91,7 @@ it-operations/
 
 ## Automated Validation Suite
 
-This repository includes an automated validation suite (`scripts/validate_playbooks.py`) designed for local pre-commit checks (not wired into GitHub Actions CI).
+Run `scripts/validate_playbooks.py` for local document checks. It is not connected to GitHub Actions CI.
 
 ### Validation Criteria
 1. **Required Heading Sections**: Verifies that every playbook contains mandatory technical sections (`Overview & Scope`, `Roles`, `Procedure` or `Execution`, `Verification` or `Testing`, `References`).

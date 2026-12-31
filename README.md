@@ -2,11 +2,7 @@
 
 # Infrastructure Engineer | IT Operations | Automation
 
-I have spent the past nine years working across network engineering, systems administration, cybersecurity, and IT operations.
-
-My experience ranges from maintaining enterprise infrastructure at a major international airport to serving as a technical subject matter expert in the U.S. Army Reserve. I advise leadership, mentor IT professionals, and lead technical teams.
-
-I enjoy figuring out why systems fail, finding ways to prevent recurring problems, and automating the mundane tasks that consume more time than they should.
+Infrastructure engineer with nine years of experience in network engineering, systems administration, cybersecurity and IT operations. My background includes enterprise airport infrastructure and technical subject matter expert responsibilities in the U.S. Army Reserve, including technical leadership and mentoring.
 
 ## Explore the portfolio
 
@@ -17,12 +13,12 @@ I enjoy figuring out why systems fail, finding ways to prevent recurring problem
 
 ## Case studies
 
-### [What happens when we pull an uplink?](case-studies/layer-2-resiliency/)
+### [Parking Network L2 Optimization](case-studies/layer-2-resiliency/)
 
-After the upgrade, we saw fewer network outages affecting parking payments. Staff had to process payments manually less often, which helped reduce delays for drivers at the exits.
+Removed upstream single points of failure with redundant 10 Gbps LACP uplinks and validated failover to reduce parking payment disruptions.
 
-### [Moving employee VPN access from RSA to Azure SAML](case-studies/vpn-authentication/)
+### [Employee VPN Authentication Migration](case-studies/vpn-authentication/)
 
-We reduced annual RSA subscription costs by about **$30,000**. Contractors kept their existing sign-in process. Critical services stayed available during the rollout.
+Migrated employee VPN authentication from RSA to Entra ID with SAML and MFA, reducing annual authentication costs by approximately **$30,000** while retaining RSA for contractors.
 
 [LinkedIn](https://www.linkedin.com/in/yahya-o-433a93aa/)

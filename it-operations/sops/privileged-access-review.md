@@ -10,13 +10,7 @@
 
 ## Overview & Scope
 
-### What Is a Privileged Access Review?
-Think of privileged access like the master key to an apartment complex. A master key opens the front door, maintenance closets, electrical rooms, and individual apartments. You would never hand a master key to every tenant. You also would not let a contractor keep the key after their job finishes.
-
-In IT systems, administrative accounts (like Domain Admins, Cloud Admins, or root) are master keys. A **Privileged Access Review** is a routine check to see who holds these keys. Every quarter, we ask managers: *"Does this person still need master key access to do their daily job?"* If the answer is no, we remove the key immediately.
-
-### Why Does This Matter?
-This review enforces the **Principle of Least Privilege** (CompTIA Security+, CISSP, NIST SP 800-53 AC-6). Standard user accounts have limited permissions. If an attacker steals a normal user's password, the damage stays small. If an attacker steals a Domain Admin account, they own the entire network. Regular reviews prevent "privilege creep" (when people change jobs inside a company but keep all their old permissions) and revoke orphaned accounts from former staff.
+Review administrative access quarterly to confirm a valid business need and remove unnecessary privileges. This process supports least privilege (NIST SP 800-53 AC-6) and reduces privilege creep and orphaned accounts.
 
 ### Scope
 This procedure applies to all high-privilege groups and roles across:
@@ -62,7 +56,7 @@ flowchart TD
 
 ### Phase 1: Extract Privileged Account Lists (T+0 to T+5 Days)
 
-Run these simple extraction commands to pull all active administrative accounts.
+Run the extraction commands to identify active administrative accounts.
 
 #### 1. Export Active Directory Domain Admins (CompTIA Linux+, CompTIA Security+)
 Open PowerShell as an administrator:
@@ -142,7 +136,7 @@ Get-ADGroupMember -Identity "Domain Admins" | Where-Object { $_.SamAccountName -
 ```
 
 ### 2. Verify Audit Trail Package
-To pass SOC 2 and SOX audits (CompTIA Security+, ISO/IEC 27001), save the following items in the secure compliance vault:
+Save the following records in the secure compliance vault for review and audit evidence:
 - The raw CSV extract showing who had access on Day 1.
 - Approved change tickets showing manager sign-offs with timestamps.
 - PowerShell execution logs proving revoked users were removed.

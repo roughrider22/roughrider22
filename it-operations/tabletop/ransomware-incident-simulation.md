@@ -10,9 +10,7 @@
 
 ## Overview & Scope
 
-This document specifies a 3-hour tabletop simulation (TTX) scenario designed to evaluate the executive leadership, security operations, legal counsel, and infrastructure teams during a simulated enterprise-wide ransomware and double extortion event.
-
-The primary objective is to test decision-making under stress, operational alignment with the Incident Response Plan, regulatory compliance timelines, and cross-functional communication protocols.
+This three-hour tabletop exercise simulates an enterprise ransomware and double extortion incident. It evaluates leadership decisions, incident response coordination, regulatory timelines and communication across security, infrastructure and legal teams.
 
 ---
 
@@ -37,7 +35,7 @@ The primary objective is to test decision-making under stress, operational align
 
 ## Scenario Baseline & Threat Actor Profile
 
-- **Threat Actor**: "BlackViper", a sophisticated Ransomware-as-a-Service (RaaS) syndicate known for Cobalt Strike, living-off-the-land binaries (LOLBins), double extortion, and targeting hypervisor storage.
+- **Threat Actor**: "BlackViper", a fictional Ransomware-as-a-Service (RaaS) group known for Cobalt Strike, living-off-the-land binaries (LOLBins), double extortion, and targeting hypervisor storage.
 - **Initial Foothold**: Compromised contractor VPN credentials lacking enforced FIDO2 MFA, combined with an unpatched WebLogic vulnerability in the DMZ.
 - **Initial Date/Time**: Friday, 16:45 EST (Holiday weekend).
 

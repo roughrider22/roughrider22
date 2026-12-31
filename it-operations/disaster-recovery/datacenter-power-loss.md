@@ -10,9 +10,9 @@
 
 ## Overview & Scope
 
-This Disaster Recovery (DR) runbook prescribes the mandatory operational procedures executed when utility power is lost across the primary enterprise datacenter facility (DC-1). It governs automatic transfer switch (ATS) verification, emergency diesel generator (EDG) synchronization, battery uninterruptible power supply (UPS) telemetry monitoring, and the controlled graceful shutdown sequence for all IT workloads to eliminate database corruption and hardware damage during sustained power exhaustion.
+This runbook covers a utility power loss at the example datacenter (DC-1). Verify transfer switch and generator operation, monitor UPS battery runtime and shut down workloads in order if backup power is insufficient.
 
-Scope covers all physical computing racks, blade chassis, SAN/NAS storage arrays, virtualization hypervisors, and core networking equipment residing at DC-1.
+Scope: compute racks, blade chassis, SAN/NAS storage, hypervisors and core networking equipment.
 
 ---
 

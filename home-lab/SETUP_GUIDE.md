@@ -18,7 +18,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Bottom Line Up Front: This Standard Operating Procedure (SOP) directs the end-to-end configuration of a local systems engineering testbed on Ubuntu Linux (22.04/24.04 LTS or WSL2). Following this procedure installs five foundational toolsets (Docker, Python 3 venv, Ansible Core, PowerShell 7, and Pester) and validates their runtime health. Typical execution time is roughly 15–30 minutes depending on network speed. Successful completion is verified when all checks in the integrated diagnostic script return `PASS`.
+This guide configures a local Ubuntu or WSL2 test environment with Docker, Python, Ansible, PowerShell 7 and Pester. Estimated setup time: 15–30 minutes. Verify completion with the environment diagnostic script.
 
 ---
 

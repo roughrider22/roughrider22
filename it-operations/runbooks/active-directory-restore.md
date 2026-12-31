@@ -10,20 +10,10 @@
 
 ## Overview & Scope
 
-### What Is Active Directory and Why Does It Need Recovery?
-Active Directory (AD) is the central phonebook and passport office for an entire company. Every time an employee logs into a laptop, checks their email, or opens a shared file folder, Active Directory confirms who they are.
+Use this runbook to recover a failed Active Directory domain controller or restore deleted directory objects from backup.
 
-If a Domain Controller (DC)—the server running Active Directory—crashes or catches a virus, users cannot log in. This runbook explains how to safely restore a Domain Controller from a backup.
-
-### The Big Concept: Non-Authoritative vs. Authoritative Restore
-Understanding this difference is critical (CompTIA Server+, CompTIA Security+, Microsoft AZ-800):
-
-1. **Non-Authoritative Restore (The Normal Way)**:
-   - *Analogy*: Think of restoring your personal smartphone from last night's cloud backup. Once the phone turns on and connects to the internet, it automatically receives all new messages and emails sent during the outage from other servers.
-   - *When to use*: A single Domain Controller has a hardware failure, disk crash, or bad software update. You restore it, and the other healthy Domain Controllers bring it up to date.
-2. **Authoritative Restore (The Override Way)**:
-   - *Analogy*: Imagine you accidentally deleted a shared family photo album, and the deletion synchronized across everyone's phone. If you restore your phone normally, the network will tell your phone, *"That album was deleted,"* and wipe it out again! With an authoritative restore, you yell to the network: *"My copy is the master copy! Overwrite everyone else!"*
-   - *When to use*: Someone accidentally deletes an entire Department or Organizational Unit (OU) of 500 users from Active Directory, and that mistake replicated across the company.
+- **Non-authoritative restore:** Recover the domain controller and allow healthy replication partners to update its directory data.
+- **Authoritative restore:** Restore selected directory objects and mark them authoritative when an unintended deletion has replicated to other domain controllers.
 
 ---
 
@@ -74,7 +64,7 @@ wbadmin get versions -backupTarget:\\backup-repo\ad_backups\DC01
 ---
 
 ### Step 1: Boot into Directory Services Restore Mode (DSRM)
-To restore Active Directory files, the Active Directory database (`ntds.dit`) must be unlocked. This requires booting into a special repair mode called DSRM (CompTIA Server+, Microsoft AZ-800).
+Boot into Directory Services Restore Mode (DSRM) to unlock the Active Directory database (`ntds.dit`) for restoration.
 
 Open an administrative command prompt on the Domain Controller console:
 
@@ -106,9 +96,9 @@ wbadmin start systemstaterecovery -version:11/28/2026-04:00 -backupTarget:\\back
 ---
 
 ### Step 3: Run Authoritative Restore (ONLY IF ACCIDENTAL DELETION OCCURRED)
-*Skip this step if you are just fixing a crashed server! Only do this if users or organizational units were mistakenly deleted across the entire domain.*
+*Skip this step for non-authoritative domain controller recovery. Use an authoritative restore only for deleted objects that have replicated across the domain.*
 
-Before rebooting the server, run `ntdsutil` to tell Windows that your restored objects take priority over all other servers:
+Before rebooting, use `ntdsutil` to mark the selected restored objects authoritative:
 
 ```cmd
 :: Launch ntdsutil command shell
@@ -139,10 +129,10 @@ shutdown /r /t 0
 
 ## Verification & Health Check
 
-After the Domain Controller boots back up, run these three quick checks to ensure everything works properly (CompTIA Network+, Microsoft AZ-800):
+After the domain controller restarts, perform the following validation checks:
 
 ### 1. Check Replication Health
-Run `repadmin` to make sure this server is communicating and syncing with other Domain Controllers:
+Use `repadmin` to verify replication with other domain controllers:
 
 ```cmd
 :: Check replication summary across all domain controllers
@@ -173,7 +163,7 @@ Get-Service -Name NTDS, Netlogon, Kdc, DNS | Select-Object Name, Status, StartTy
 
 ## If You See a USN Rollback (Event ID 2095)
 
-A USN rollback means that the server went back in time and its changes no longer match its partners.
+USN rollback occurs when a restored domain controller's update sequence numbers no longer align with its replication partners.
 
 1. Disconnect the Domain Controller from the network immediately.
 2. Do not let it replicate.

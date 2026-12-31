@@ -1,14 +1,14 @@
-# What happens when we pull an uplink?
+# Parking Network L2 Optimization
 
-When the airport parking network went down, staff had to process payments manually. Drivers waited longer to get out.
+## Executive brief
 
-I worked with the network architect and engineers to find the single points of failure. We removed the dependency on daisy-chained switches by adding redundant fiber uplinks. We upgraded links from 1 Gbps to 10 Gbps and corrected mismatched fiber connectors at both ends.
+Multiple parking network locations relied on single 1 Gbps fiber uplinks. Network interruptions required manual payments and caused delays at parking exits.
 
-The speed upgrade gave us more capacity. The part I wanted to prove was whether traffic could still get through if we lost a link. I included that test in the implementation plan I submitted with the change.
+I worked with the network architect and engineers to identify single points of failure, add redundant fiber links, upgrade links from 1 Gbps to 10 Gbps and correct mismatched fiber connectors. I included uplink failover testing in the implementation plan.
 
-## Why the second link mattered
+## Solution architecture
 
-During troubleshooting, we traced a spanning-tree issue to an unintended path through another switch. We isolated that path and the network stabilized. That raised a practical question. How could we add redundancy without introducing another uncontrolled path?
+Troubleshooting identified an unintended spanning-tree path through another switch. Isolating that path stabilized the network. The modernization provided independent redundant uplinks for each access switch.
 
 The diagram below uses an illustrative network to explain the design. It omits site details and shows physical connections, not spanning-tree forwarding or blocking states.
 
@@ -24,11 +24,11 @@ We gave each access switch two 10 Gbps uplinks, with one link connected to each 
 
 Spanning Tree sees each correctly formed Layer 2 EtherChannel as one logical link. If a member fails, the bundle can keep forwarding over the remaining member as long as it meets the minimum link requirement.
 
-## How we checked the change
+## Implementation and validation
 
-We ran `show cdp neighbors detail` on the distribution switch to identify the access switch and remote port connected to each local interface. We checked the port-channel members, VLAN trunks and spanning-tree topology. Then we deliberately interrupted an uplink to test failover. The point was to check connectivity while the link was down.
+We verified physical connections with `show cdp neighbors detail`, checked port-channel membership, VLAN trunks and the spanning-tree topology, then interrupted an uplink to validate connectivity during failover.
 
-Here is how I would reproduce that check in a Cisco IOS lab. The commands are examples. The table describes what to look for, not captured production output.
+The following Cisco IOS lab procedure reproduces the checks. Commands and expected results are illustrative, not production output.
 
 | Check | Command or action | What to look for |
 |---|---|---|
@@ -43,12 +43,12 @@ Here is how I would reproduce that check in a Cisco IOS lab. The commands are ex
 
 If connectivity drops and stays down, restore the disconnected link and stop the test. Check the minimum link setting, member state and VLAN forwarding before trying again.
 
-## What I check beyond the switch
+## Additional validation
 
-I always check connectivity from the endpoint. A port channel can be up and carrying traffic for other VLANs while the one I need is missing from the trunk.
+Verify endpoint connectivity as well as port-channel status. A VLAN can be missing from a functioning trunk.
 
-Pulling one uplink tests how the network handles the loss of that link. I’d test the loss of a distribution switch separately. I’d also verify that a payment can go through before calling the service fully operational.
+Test distribution-member failure separately. Verify an actual payment transaction before declaring the service fully operational.
 
-## What changed for parking staff
+## Business impact
 
-After the upgrade, we saw fewer network outages affecting parking payments. Staff had to process payments manually less often, which helped reduce delays for drivers at the exits.
+The upgrade reduced network outages affecting parking payments, manual payment processing and delays at parking exits.
