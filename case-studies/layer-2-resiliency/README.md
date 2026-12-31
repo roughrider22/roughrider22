@@ -2,7 +2,7 @@
 
 When the airport parking network went down, staff had to process payments manually. Drivers waited longer to get out.
 
-I worked with the network architect and engineers to find the single points of failure. We removed daisy-chained switches, added redundant fiber links and upgraded uplinks from 1 Gbps to 10 Gbps. We also corrected mismatched fiber connectors at both ends.
+I worked with the network architect and engineers to find the single points of failure. We removed the dependency on daisy-chained switches by adding redundant fiber uplinks. We upgraded links from 1 Gbps to 10 Gbps and corrected mismatched fiber connectors at both ends.
 
 The speed upgrade gave us more capacity. The part I wanted to prove was whether traffic could still get through if we lost a link. I included that test in the implementation plan I submitted with the change.
 
@@ -10,32 +10,17 @@ The speed upgrade gave us more capacity. The part I wanted to prove was whether 
 
 During troubleshooting, we traced a spanning-tree issue to an unintended path through another switch. We isolated that path and the network stabilized. That raised a practical question. How could we add redundancy without introducing another uncontrolled path?
 
-The diagrams below use a fictional network to explain the design. They omit site details and show only the links needed for each example.
+The diagram below uses an illustrative network to explain the design. It omits site details and shows physical connections, not spanning-tree forwarding or blocking states.
 
-### Before — one switch depends on another
+![Before-and-after topology showing a single 1 Gbps uplink as a single point of failure, followed by redundant 10 Gbps LACP uplinks and retained inter-access links](diagrams/layer-2-resiliency-before-after.png)
 
-```mermaid
-flowchart TD
-    D[Distribution] --- A[Access switch A]
-    A --- B[Access switch B]
-    B --- T[Payment terminal]
-```
+### Before — one uplink serves three access switches
 
-If switch A loses power, switch B can stay up and still lose its path to the payment service. A faster uplink on A leaves that dependency in place.
+All three access switches depended on a single 1 Gbps uplink. If that link failed, the switches lost their upstream path. A faster link alone would not remove that dependency.
 
 ### After — each switch has its own uplinks
 
-```mermaid
-flowchart TD
-    D["Distribution pair operating as one logical switch"]
-    D ---|Member 1| A[Access switch A]
-    D ---|Member 2| A
-    D ---|Member 1| B[Access switch B]
-    D ---|Member 2| B
-    B --- T[Payment terminal]
-```
-
-We gave each access switch its own uplinks to the distribution layer. We chose LACP so the switches could negotiate which links belonged in the same EtherChannel. That helped keep a link connected to the wrong switch out of the bundle. In this example, A and B each have a separate port channel. Traffic from B no longer depends on A.
+We gave each access switch two 10 Gbps uplinks, with one link connected to each distribution stack member. We chose LACP so the switches could negotiate which links belonged in the same EtherChannel. Each access switch had its own port channel. We retained the lateral connections between access switches and upgraded them to 10 Gbps. Traffic from the other access switches no longer depended on Access A as its only path to distribution.
 
 Spanning Tree sees each correctly formed Layer 2 EtherChannel as one logical link. If a member fails, the bundle can keep forwarding over the remaining member as long as it meets the minimum link requirement.
 
