@@ -2,6 +2,12 @@
 
 We wanted to reduce RSA subscription costs without changing how contractors signed in. We moved employees to Azure SAML with multifactor authentication (MFA) and kept contractors on RSA.
 
+## Solution architecture
+
+![Logical remote-access VPN architecture showing Cisco AnyConnect, Cisco ASA, Microsoft Entra ID, SAML 2.0, and Microsoft Authenticator](diagrams/vpn-saml-mfa-architecture.png)
+
+*Logical diagram of the employee SAML/MFA sign-in path. The contractor RSA path is not shown.*
+
 ## Why we started with a small group
 
 I had limited experience with Azure at the time. I needed to understand where the firewall handed off authentication to Azure.
