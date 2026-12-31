@@ -14,7 +14,7 @@
 ---
 
 ## 1. Executive Summary (BLUF)
-Python utilities perform subnet discovery and Cisco IOS hardware inventory. Ansible applies baseline settings in the lab. Runtime depends on prefix size, worker count and timeout. The offline mocked test suite has 24 tests.
+Python utilities perform subnet discovery and Cisco IOS hardware inventory. Ansible applies baseline settings in the lab. Runtime depends on prefix size, worker count and timeout. The offline mocked test suite has 25 tests.
 
 ---
 
@@ -115,7 +115,7 @@ Execute the offline test suite to verify subnet calculations, RFC 3021 /31 point
 ```bash
 pytest tests/ -v
 ```
-**Pass Criteria:** 24 passed with zero errors (offline mocked suite, including 5 offline mock tests for `reference_artifacts/asa_ip_discovery.sh`).
+**Pass Criteria:** 25 passed with zero errors (offline mocked suite, including 5 offline mock tests for `reference_artifacts/asa_ip_discovery.sh`).
 
 > Note: `reference_artifacts/asa_ip_discovery.sh` is a reference artifact requiring explicit `AUTHORIZED_SCAN=1` (or `--confirm-authorized`) and strict SSH host-key verification (`StrictHostKeyChecking=yes`).
 
