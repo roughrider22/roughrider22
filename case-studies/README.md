@@ -2,14 +2,10 @@
 
 [← Portfolio](../README.md)
 
-## [What happens when we pull an uplink?](layer-2-resiliency/)
+## [Parking Network L2 Optimization](layer-2-resiliency/)
 
-When the airport parking network went down, staff had to process payments manually. Drivers waited longer to get out.
+Multiple locations across the airport parking network relied on single 1 Gbps fiber uplinks, creating single points of failure (SPOFs). The project introduced redundant 10 Gbps fiber uplinks using LACP and validated failover to improve network resiliency, increase availability and reduce disruptions to parking payment services.
 
-The speed upgrade gave us more capacity. The part I wanted to prove was whether traffic could still get through if we lost a link. I included that test in the implementation plan I submitted with the change.
+## [Employee VPN Authentication Migration](vpn-authentication/)
 
-## [Moving employee VPN access from RSA to Azure SAML](vpn-authentication/)
-
-We wanted to reduce RSA subscription costs without changing how contractors signed in. We moved employees to Azure SAML with multifactor authentication (MFA) and kept contractors on RSA.
-
-The lesson I took from the pilot was simple. When someone tells me the VPN doesn’t work, I ask how far they got. Did they see the sign-in page? Did they get an MFA prompt? Once connected, could they open the application? Each answer gives me a different place to start.
+The project migrated employee VPN authentication from RSA to Microsoft Entra ID (formerly Azure AD) using SAML 2.0 and multifactor authentication (MFA). Contractors retained RSA authentication. The migration reduced annual authentication costs by approximately $30,000 while maintaining critical service availability during the rollout.
